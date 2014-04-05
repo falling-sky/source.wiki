@@ -14,6 +14,7 @@ preferably rsync-over-ssh.
 
 
 | Package | Notes | Links |
+|---------|-------|-------|
 | *mod_ip* | This is the Apache module needed for running the site.  | [InstallModIP](InstallModIP.md)  |
 | *content* | This is the content we serve end users - html, css, js.  | [InstallContent](InstallContent.md)  |
 | *extras* | Chart generation, possibly future utilities that don't need frequent updates.  | [InstallCharts](InstallCharts.md)  |
