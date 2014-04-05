@@ -21,8 +21,8 @@ In this case:
  * No outside access is needed.
 
 You may want to see:
- * [MirrorDNSRequirements](MirrorDNSRequirements.md)
- * [MirrorACLRequirements](MirrorACLRequirements.md)  (Except the port 22 part - since I won't need access to your server)
+ * [[MirrorDNSRequirements]]
+ * [[MirrorACLRequirements]]  (Except the port 22 part - since I won't need access to your server)
 
 
 # Fully managed by jfesler
@@ -31,8 +31,8 @@ Your responsibilities:
  * Provision HW or VM, dedicated for this purpose
  * Negotiate with jfesler for OS
  * Provide root-level access (sudo is OK)
- * [MirrorDNSRequirements](MirrorDNSRequirements.md) Initial DNS entries on your existing DNS servers 
- * [MirrorACLRequirements](MirrorACLRequirements.md) Open up access control lists 
+ * [[MirrorDNSRequirements]] Initial DNS entries on your existing DNS servers 
+ * [[MirrorACLRequirements]] Open up access control lists 
 
 jfesler's responsibilities
 
@@ -47,6 +47,6 @@ jfesler's responsibilities
 # Common notes
 
 
-[MirrorDNSRequirements](MirrorDNSRequirements.md)
-[MirrorACLRequirements](MirrorACLRequirements.md)
+[[MirrorDNSRequirements]]
+[[MirrorACLRequirements]]
 

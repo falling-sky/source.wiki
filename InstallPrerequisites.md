@@ -78,7 +78,7 @@ You'll want to make sure your ICMPv6 filtering is proper; that you don't break P
 
 ## Charts 
 
-On [InstallCharts](InstallCharts.md) you'll see additional requirements, if you want to graph the results from people visiting your site.
+On [[InstallCharts]] you'll see additional requirements, if you want to graph the results from people visiting your site.
 
 ## Developers 
 

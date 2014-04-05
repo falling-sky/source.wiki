@@ -12,7 +12,7 @@ Quite a lot has happened with the BigChanges .
 
 If it has been some time since you installed your mirror, you may find the operating system out of date.  IF this is a dedicated VM, for running a mirror, perhaps this is a good time to reinstall the OS.
 
-If you do this, please go to the [Install](Install.md) page, and treat it llke a new mirror.
+If you do this, please go to the [[Install]] page, and treat it llke a new mirror.
 
 ## Partial Fresh Install 
 
@@ -22,12 +22,12 @@ A reduced instruction list is recommended:
 
  * Wipe your mirror's documents root
  * Install per the steps below
-   * [DownloadOptions](DownloadOptions.md)
-   * [InstallModIP](InstallModIP.md)
-   * [InstallContent](InstallContent.md)
-   * [InstallApacheVirtualHost](InstallApacheVirtualHost.md)
-   * [InstallProjectConfigFile](InstallProjectConfigFile.md)
-   * [InstallCharts](InstallCharts.md)
+   * [[DownloadOptions]]
+   * [[InstallModIP]]
+   * [[InstallContent]]
+   * [[InstallApacheVirtualHost]]
+   * [[InstallProjectConfigFile]]
+   * [[InstallCharts]]
  * Stay Current
-   * [StayCurrent](StayCurrent.md)
-   * [InstallContent](InstallContent.md)
+   * [[StayCurrent]]
+   * [[InstallContent]]

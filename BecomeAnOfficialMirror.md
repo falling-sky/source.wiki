@@ -14,7 +14,7 @@ point of this is to identify any weak points in the Internet; to detect and
 report these through crowd sourcing.  I'd estimate this at roughly 1000
 requests per day [as of July 2013].
 
-Once your mirror is installed, be sure to use the online [Validation](Validation.md) to
+Once your mirror is installed, be sure to use the online [[Validation]] to
 make sure everything is good.  After that, simply drop jfesler@test-ipv6.com
 a note.  Note: It may take a few days to get posted, depending on jfesler's
 travel schedule.

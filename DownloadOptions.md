@@ -15,9 +15,9 @@ Developers planning on making changes (or forking the code) are welcome to clone
 
 | Package | Notes | Links |
 |---------|-------|-------|
-| *mod_ip* | This is the Apache module needed for running the site.  | [InstallModIP](InstallModIP)  |
-| *content* | This is the content we serve end users - html, css, js.  | [InstallContent](InstallContent)  |
-| *extras* | Chart generation, possibly future utilities that don't need frequent updates.  | [InstallCharts](InstallCharts)  |
+| *mod_ip* | This is the Apache module needed for running the site.  | [[InstallModIP]]  |
+| *content* | This is the content we serve end users - html, css, js.  | [[InstallContent]]  |
+| *extras* | Chart generation, possibly future utilities that don't need frequent updates.  | [[InstallCharts]]  |
 
 ## About the Branches 
 

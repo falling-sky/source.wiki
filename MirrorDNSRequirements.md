@@ -2,7 +2,7 @@
 
 *This is provided for entities that donate (hosts, VMs, etc)*, but leave actual management over to jfesler.  This should also be a good guide for people setting up their own mirrors under their own administrative domain.
 
-This is not a replacement for [InstallDNS](InstallDNS.md), if you happen to be fully fitting out a mirror without jfesler taking over.
+This is not a replacement for [[InstallDNS]], if you happen to be fully fitting out a mirror without jfesler taking over.
 
 
 # Single host example

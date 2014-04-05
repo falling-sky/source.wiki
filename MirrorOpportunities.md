@@ -25,9 +25,9 @@
 
 *If I maintain your mirror*:  Please examine the following requirements.
 
- * [MirrorOSRequirements](MirrorOSRequirements.md)
- * [MirrorDNSRequirements](MirrorDNSRequirements.md)
- * [MirrorACLRequirements](MirrorACLRequirements.md)
+ * [[MirrorOSRequirements]]
+ * [[MirrorDNSRequirements]]
+ * [[MirrorACLRequirements]]
 
 ## Transparent mirroring 
 

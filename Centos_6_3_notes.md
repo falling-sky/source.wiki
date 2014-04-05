@@ -81,7 +81,7 @@ service selinux restart
 
 # name server configs
 
-[InstallDNS](InstallDNS.md)
+[[InstallDNS]]
 
 Set up the chroot directories magically:
 
@@ -199,7 +199,7 @@ service named restart
 
 # apache php 
 
-[InstallApachePHP](InstallApachePHP.md)
+[[InstallApachePHP]]
 
 
 ```
@@ -211,7 +211,7 @@ service named restart
 
 # mod_ip setup 
 
-[InstallModIP](InstallModIP.md)
+[[InstallModIP]]
 
 ```
 cd 
@@ -231,7 +231,7 @@ Skipping over the httpd.conf part for the moment, see the apache section coming 
 
 # Source checkout and build 
 
-[InstallContent](InstallContent.md)
+[[InstallContent]]
 
 ```
 rsync  fsky@rsync.test-ipv6.com:stable/content/. /var/www/html/. -a --delete --exclude site 
@@ -240,7 +240,7 @@ rsync  fsky@rsync.test-ipv6.com:stable/content/. /var/www/html/. -a --delete --e
 
 # Apache virtual host
 
-[InstallApacheVirtualHost](InstallApacheVirtualHost.md)
+[[InstallApacheVirtualHost]]
 
 /etc/httpd/conf/httpd.conf
 
