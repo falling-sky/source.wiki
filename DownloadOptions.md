@@ -33,14 +33,13 @@ This is the highly preferred option for anyone not developing on this project.
 
 Using rsync to download the full project into one place:
 
-```
+```Bash
 mkdir $HOME/falling-sky
 rsync -av fsky@rsync.test-ipv6.com:stable/. $HOME/falling-sky/.
 ```
 
 Using rsync to download directory to the virtual host location
-```
-
+```Bash
 # Content goes directly to the virtual host directory
 mkdir /var/www/test-ipv6.example.com
 rsync -av fsky@rsync.test-ipv6.com:stable/content/. /var/www/test-ipv6.example.com/.
@@ -53,7 +52,7 @@ rsync -av fsky@rsync.test-ipv6.com:stable/extras $HOME/falling-sky/.
 
 Staying current is important.  Consider this in your crontab.  This syntax
 represents a personal crontab; adjust if you're putting it into /etc/crontab .
-```
+```Bash
 % crontab -e 
 ..
 #  Update the mirror site every hour, at 30 minutes past the hour.
