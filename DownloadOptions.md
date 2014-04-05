@@ -57,7 +57,7 @@ represents a personal crontab; adjust if you're putting it into /etc/crontab .
 ..
 #  Update the mirror site every hour, at 30 minutes past the hour.
 #  Please pick any number besides 30 - spread the load out on the master server.
-30 * * * * rsync fsky@rsync.test-ipv6.com:stable/content/. /var/www/test-ipv6.example.com/. --exclude site -a -q --delete
+30 * * * * rsync -aq --exclude site --delete fsky@rsync.test-ipv6.com:stable/content/. /var/www/test-ipv6.example.com/.
 ```
 
 
