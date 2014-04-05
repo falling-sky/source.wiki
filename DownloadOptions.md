@@ -39,7 +39,7 @@ rsync -av fsky@rsync.test-ipv6.com:stable/. $HOME/falling-sky/.
 ```
 
 Using rsync to download directory to the virtual host location
-``
+```
 
 # Content goes directly to the virtual host directory
 mkdir /var/www/test-ipv6.example.com
