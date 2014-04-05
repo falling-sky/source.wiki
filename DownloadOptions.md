@@ -7,7 +7,8 @@ Generally speaking we _strongly_ recommend the **anonymous rsync over ssh** meth
 
 Tarballs are published for those that have a strong preference to them.
 
-Cloning the git tree from GitHub is also an option; but one that is recommend only to people wishing to make code changes.  The build process is cumbersome and adds several requirements.  While we don't mind people forking the code; and actually do encourage people to submit code changes; the reality is that most mirror operators won't.  If you're just wanting to operate a mirror, please strongly consider the rsync system.
+Developers planning on making changes (or forking the code) are welcome to clone and build from github. 
+
 
 ## About the Distributions
 
