@@ -4,7 +4,7 @@ If you are willing to provide a public mirror for test-ipv6.com, you'll need to 
 
 <wiki:toc max_depth="1" />
 
-# Fully managed by yo
+# Fully managed by you
 
 *This model is preferred at this time due to jfesler's time not scaling well.  If you're able to fully build the mirror, get on the v6code list, and do updates regularly, your help would be tremendously appreciated.*
 
@@ -14,8 +14,8 @@ In this model, jfesler has no access.
 In this case:
  * You provision your own gear
  * Handle security updates (stay on top of OS needs)
- * [Installation](Install.md)
- * [Stay Current](StayCurrent.md)
+ * [[Installation]]
+ * [[Stay Current]]
    * Subscribe to the v6code@test-ipv6.com list
    * Ask jfesler@test-ipv6.com to get on the official mirrors list
  * No outside access is needed.

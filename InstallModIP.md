@@ -25,7 +25,7 @@ connected to; as well as to help with detecting IPv6 tunnel providers.
  * http://files.test-ipv6.com/mod_ip/stable/
  * `rsync fsky@rsync.test-ipv6.com/stable/mod_ip/`
 
-See (DownloadOptions)[DownloadOptions.md] for a full list of options.
+See [[DownloadOptions]] for a full list of options.
 
 
 # Building mod_ip 
