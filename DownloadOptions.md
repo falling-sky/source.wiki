@@ -1,14 +1,13 @@
 # Introduction
 
 If you wish to run your own mirror of test-ipv6.com, that's great!   We
-offer a few solutions to fetch the distribution files.
+offer a couple of solutions to fetch the distribution files.
 
-*Note that the Google downloads option has been removed* .
-Google has taken away the ability to upload files due to abuse.  Any
-downloads are direct instead from jfesler's server, either via http or
-preferably rsync-over-ssh.
+Generally speaking we _strongly_ recommend the **anonymous rsync over ssh** method.  
 
+Tarballs are published for those that have a strong preference to them.
 
+Cloning the git tree from GitHub is also an option; but one that is recommend only to people wishing to make code changes.  The build process is cumbersome and adds several requirements.  While we don't mind people forking the code; and actually do encourage people to submit code changes; the reality is that most mirror operators won't.  If you're just wanting to operate a mirror, please strongly consider the rsync system.
 
 ## About the Distributions
 
@@ -75,7 +74,7 @@ rsync -e ssh fsky@rsync.test-ipv6.com:stable/content/.  /var/www/html/. --exclud
 Alternately, you can track the source via github.  This method will require
 building the final files.  This assumes you have developer skills; not much
 handholding.  This is actually a PITA; only bother if you plan on
-contributing changes.
+contributing changes.  You can find the repository urls at https://github.com/falling-sky .
 
 
 
