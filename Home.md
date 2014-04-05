@@ -1,10 +1,14 @@
-# Welcome to the source wiki!
+# test-IPv6.com source 
 
-This is the open source version of test-ipv6.com. You will find that this
-source includes both the JavaScript logic, as well as the presentation
-layers used as test-ipv6.com.  The hope is that major internet service
-providers and influencers will be able to duplicate this code, to provide
-greater benefit to the IPv6 movement, and to benefit end users.
+### Welcome to the wiki for the Falling-Sky project.
+
+test-IPv6.com is an open-sourced web site dedicated to helping end users identify whether or not their IPv6 is working; and whether specific detectable errors are found.  This is meant to be useful both to end users (with reasonably friendly terminology and explanations); as well as useful to help desks (particularly, the "Help Desk" tab is meant for concise reading over a phone for tech support).
+
+This project is primarily JavaScript based.  Most of the work is done in the user's browser; more specifically, we are actually testing the user's browser.  Any circumstances that affect their ability to use the internet (or any workarounds made by browsers) are found here; and we show the user the end result.
+
+A few parts of this are server-side; including both PHP helper scripts, and a custom Apache module that is crucial to the operation of the JavaScript client.  This Apache module (mod_ip) quickly returns to the clients what address was detected, as well as additional details that we need server-side logic to fill (such as type of IP address and ISP name).
+
+This site is open source.  We encourage public mirrors; installation instructions are the the bulk of this wiki.  We also encourage you to fork and adapt this for your own business needs. While we would encourage you to feed back code (or even just ideas/lessons learned), there is no legal obligation to do so.  
 
 About the name: IPv6 has been around for the last decade; however, industry
 has mostly ignored it.  IPv4 will never run out of IP space!  And the people
@@ -13,4 +17,3 @@ advocating IPv6 have been considered to be at the heart of the story of
 IPv4 really is running out, and that IPv6 is really being deployed in a
 commercial sense, we have some need for end users to test their
 configuration, and perhaps get a few hints on what to do next.
-
