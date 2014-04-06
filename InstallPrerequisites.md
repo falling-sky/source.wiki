@@ -1,4 +1,3 @@
-
 # Installation Prerequisites
 
 ## Clue 
@@ -82,20 +81,5 @@ On [[InstallCharts]] you'll see additional requirements, if you want to graph th
 
 ## Developers 
 
-If *building* new features as a developer, you'll need the
-[Template](http://cpan.uwinnipeg.ca/module/Template) module.  This is used
-to combine source files to produce the distributable HTML, JavaScript, and
-CSS.
+See [[Developer Notes]] if you want to review the source code, make changes, commit to the project, or otherwise adapt the project to your organization's needs.
 
-You'll also need html tidy, and yuicompressor.
-
-You'll also need an excess of hair to pull out.
-
-
-Christian Schmidt reports that on his system (Debian Squeeze) he had to install and configure the locale. This may affect other distributions as well.
-{{{
-> It is UTF 8, but at some point the installation process wrecked the
-> special characters (made ??? in the .js-files). I just had default
-> locales installed. After a short apt-get install locales, and selection
-> of an UTF8 locale (mine: de_DE-UTF8) everthing worked like a charm.
-}}}

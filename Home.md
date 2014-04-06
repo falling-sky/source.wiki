@@ -1,6 +1,6 @@
 ### Welcome to the wiki for the Falling-Sky project.
 
-test-IPv6.com is an open-sourced web site dedicated to helping end users identify whether or not their IPv6 is working; and whether specific detectable errors are found.  This is meant to be useful both to end users (with reasonably friendly terminology and explanations); as well as useful to help desks (particularly, the "Help Desk" tab is meant for concise reading over a phone for tech support).
+[[test-IPv6.com|http://test-ipv6.com/]] is an open-sourced web site dedicated to helping end users identify whether or not their IPv6 is working; and whether specific detectable errors are found.  This is meant to be useful both to end users (with reasonably friendly terminology and explanations); as well as useful to help desks (particularly, the "Help Desk" tab is meant for concise reading over a phone for tech support).
 
 This project is primarily JavaScript based.  Most of the work is done in the user's browser; more specifically, we are actually testing the user's browser.  Any circumstances that affect their ability to use the internet (or any workarounds made by browsers) are found here; and we show the user the end result.
 

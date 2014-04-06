@@ -3,7 +3,7 @@
 If you wish to run your own mirror of test-ipv6.com, that's great!   We
 offer a couple of solutions to fetch the distribution files.
 
-Generally speaking we _strongly_ recommend the **anonymous rsync over ssh** method.  
+Generally speaking we _strongly_ recommend the **anonymous rsync over ssh** method.  Examples on these wiki pages will prefer rsync.
 
 Tarballs are published for those that have a strong preference to them.
 
