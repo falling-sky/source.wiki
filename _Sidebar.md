@@ -1,6 +1,5 @@
  * [[Install]] - Installation Outline
    * [[DownloadOptions]]
-   * [[InstallPrerequisites]]
    * [[InstallDNS]]
    * [[InstallApachePHP]]
    * [[InstallModIP]]
