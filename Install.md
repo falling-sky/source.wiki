@@ -31,7 +31,7 @@ a custom Apache module; and possibly even a DNS server on the same host.
 Most parts of this require root. In particular, web server configuration,
 DNS server install and configuration, firewall configuration, and such.
 
-# Make sure you have Native IPv6 
+## Make sure you have Native IPv6 
 
 Make sure that the host or VM you plan on using has native IPv6.
 Specifically, this should not be tunneled from TunnelBroker or from Sixxs.
@@ -55,35 +55,35 @@ at http://test-ipv6.com/mirrors.html .
 
 # Installation steps
 
-** Install DNS
+## Install DNS
 
 [[InstallDNS]] outlines the DNS zone files you'll need on your existing DNS servers.
 It also identifies DNS zone files that will need to be placed on a new DNS server;
 possibly running on the same host as your web server.
 
-** Install Apache and PHP
+## Install Apache and PHP
 
 [InstallApachePHP]] outlines the Apache and PHP requirements.  
 
-** Install the mod_ip Apache Module
+## Install the mod_ip Apache Module
 
 [[InstallModIP]] describes how to get the mod_ip apache module source code;
 to compile it; and to install it.  This is a standalone project, hence the
 separate download.  
 
-** Install the Content
+## Install the Content
 
 [[InstallContent]] outlines downloading and installing the HTML, JavaScript,
 CSS, and PHP needed to host the site; and also outlines a method of keeping
 this content automatically up to date.
 
-** Configure Apache
+## Configure Apache
 
 [[InstallApacheVirtualHost]] shows a couple of ways to configure Apache;
 depending on whether you are using a dedicated VM, or sharing web hosting
 with other web sites. 
 
-** Configure the mirror
+## Configure the mirror
 
 [[InstallProjectConfigFile]] documents what changes you need to make
 to the site's /site/config.js and /site/private.js files.  These will
@@ -91,7 +91,7 @@ be used to tell the JavaScript application where your mirror is, what
 IP addresses it has, the mirror operator's contact details, and 
 possibly even the operator's company logo.
 
-** Configure charts (optional).
+## Configure charts (optional).
 
 [InstallCharts] -- If you don't mind a few extra requirements, and you are not afraid
 of MySQL, then consider enabling the charting features.  This will cause every visit
@@ -104,7 +104,7 @@ they are still valuable.  Nearby mirrors help people get accurate readings.
 And the quantity of mirrors help each user test IPv6 to many sites globally,
 highlighting any network peering issues.
 
-** Stay Current
+## Stay Current
 
 It is vitally important that mirrors stay up to date.  You can do 
 this via automation; the setup instructions in [[InstallContent]] 
@@ -115,7 +115,7 @@ It is also very important that when you configured the site
 contact address; even if you don't permit comments.  I use this
 to notify mirrors of any major issues.
 
-** Validation
+## Validation
 
 Your final steps should be to ensure that everything works.
 There is an online validator that can help, if your mirror
@@ -124,9 +124,9 @@ is publicly reachable.  Learn more at [[Validation]].
 
 Last, please subscribe to the [[MailingList]]. 
 
-* Contributing to the Community
+# Contributing to the Community
 
-** Making your mirror official
+## Making your mirror official
 
 Adding your mirror to the official mirrors list is quite valuable to the
 community.  Not only do you offer a nearby mirror that will help them get an
@@ -135,7 +135,7 @@ test from people visiting any mirror in the world.  This global test is
 useful for finding IPv6 Internet issues between service providers.
 If you're willing, please see [[Validation]] and [[BecomeAnOfficialMirror]].
 
-** Translations
+## Translations
 
 Updating translations allows people in your country to use and understand
 the test, without having a prerequisite knowledge of English.  Even better:
