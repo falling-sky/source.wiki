@@ -252,12 +252,3 @@ ds.v6ns.test-ipv6.chi.vr.org. 360 IN    AAAA    2607:f740:e::f76
 ;; MSG SIZE  rcvd: 85
 
 ```
-
-## Alternative DNS servers 
-
-You can substitute these DNS servers, if needed.
-
-| Server | Operated by | - | Server | Operated by | - | Notes |
-|--------|-------------|---|--------|-------------|---|-------|
-| 8.8.8.8 | Google  | - | 66.220.4.227 | Jason's DNS server - rate limited | - | Can do both IPv4 and IPv6 |
-| 4.2.2.1 | Level 3 | - | 66.220.4.226 | Jason's DNS server - rate limited | - | Can only do IPv4 based lookups; has no IPv6 |

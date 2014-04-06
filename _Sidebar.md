@@ -1,4 +1,4 @@
- * Install
+ * [[Install]] - Installation Outline
    * [[DownloadOptions]]
    * [[InstallPrerequisites]]
    * [[InstallDNS]]
