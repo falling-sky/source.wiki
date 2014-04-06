@@ -2,11 +2,16 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
 
+- [Prep work](#prep-work)
+	- [Identify a domain name to use](#identify-a-domain-name-to-use)
+	- [Identify your DNS servers](#identify-your-dns-servers)
+	- [Identify the DNS serving software](#identify-the-dns-serving-software)
+	- [Identify where you will run a new DNS server at](#identify-where-you-will-run-a-new-dns-server-at)
 - [Setting up DNS for falling-sky](#setting-up-dns-for-falling-sky)
 	- [Main zone](#main-zone)
 		- [The buggydns1 check](#the-buggydns1-check)
 	- [IPv6-only zone file](#ipv6-only-zone-file)
-	- [IPV6-only NS record](#ipv6-only-ns-record)
+	- [IPv6-only NS record](#ipv6-only-ns-record)
 - [Validation](#validation)
 	- [Online Validator](#online-validator)
 	- [Manual Validation for DNS](#manual-validation-for-dns)
