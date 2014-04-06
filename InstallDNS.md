@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Setting up DNS for falling-sky](#setting-up-dns-for-falling-sky)
+	- [Main zone](#main-zone)
+		- [The buggydns1 check](#the-buggydns1-check)
+	- [IPv6-only zone file](#ipv6-only-zone-file)
+	- [IPV6-only NS record](#ipv6-only-ns-record)
+- [Validation](#validation)
+	- [Online Validator](#online-validator)
+	- [Manual Validation for DNS](#manual-validation-for-dns)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Setting up DNS for falling-sky
 
 
