@@ -63,7 +63,7 @@ possibly running on the same host as your web server.
 
 ## Install Apache and PHP
 
-[InstallApachePHP]] outlines the Apache and PHP requirements.  
+[[InstallApachePHP]] outlines the Apache and PHP requirements.  
 
 ## Install the mod_ip Apache Module
 
@@ -93,7 +93,7 @@ possibly even the operator's company logo.
 
 ## Configure charts (optional).
 
-[InstallCharts] -- If you don't mind a few extra requirements, and you are not afraid
+[InstallCharts]] -- If you don't mind a few extra requirements, and you are not afraid
 of MySQL, then consider enabling the charting features.  This will cause every visit
 to your mirror to store test results in your database; and to generate a graph daily.
 This may be useful for your boss to justify working on the project.  That said,
