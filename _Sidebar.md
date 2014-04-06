@@ -11,6 +11,8 @@
    * [[StayCurrent]]
    * [[Validation]]
    * [[BecomeAnOfficialMirror]]
+ * Developers
+   * [[Developer-Notes]]
  * Community
    * [[Community]]
    * [[MailingList]]
