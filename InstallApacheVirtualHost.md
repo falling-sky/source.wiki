@@ -1,10 +1,4 @@
-#summary Apache virtual host configuration for falling-sky
-
-# Apache configuration
-
-<wiki:toc max_depth="2" />
-
-*Note*:  This requires `mod_ip`, see [InstallModIP].
+*Note*:  This requires `mod_ip`, see [InstallModIP] if you haven't already installed it.
 
 ## /etc/httpd/conf/httpd.conf 
 
@@ -81,7 +75,10 @@ AllowOverride All
 
 ## Example long config 
 
-You'll find this in the main content's `/example-long.conf`.  Note that this example ignores the distributed .htaccess files.  Do this if you have less trust during updates.  Recommend.. only for the truly paranoid.  Otherwise, this is just more work in the long run.
+You'll find this in the main content's `/example-long.conf`.  Note that this
+example ignores the distributed .htaccess files.  Do this if you have less
+trust during updates.  Recommend..  only for the truly paranoid.  Otherwise,
+this is just more work in the long run.
 
 *By using the long config, you'll not track language additions or other updates*.
 
@@ -213,7 +210,9 @@ Redirect 307 /htrev/ /?htrev=1151-566c7485c9f6198cedbae242049a8c78
 
 ## Testing 
 
-If you have installed mod_ip, you can test the virtual host by trying to bring up `http://test-ipv6.example.com/ip/` (substitute the appropriate hostname). You should see something like this:
+If you have installed `mod_ip`, you can test the virtual host by trying to
+bring up `http://test-ipv6.example.com/ip/` (substitute the appropriate
+hostname).  You should see something like this:
 
 ```ApacheConf
     callback({"ip":"203.0.113.1","type":"ipv4","subtype":"","padding":""})

@@ -1,12 +1,17 @@
-# Introduction
+Mirror configuration is done via a pair of JSON config files.
+These are pretty simple; and allow you to configure such things 
+as the domain name to use, the IP addresses, and to enable/disable
+some features.  
 
-In the early days of the project (from April 2010 through April 2013) , the "local" configuration was baked into a perl include file; and the site was custom-compiled.  All of your special options, like site name, IP address, etc was baked into the delivered javascript files.
-
-In May 2013, this was rewritten. The content was made generic; and the use of new site specific config files were made that are loaded by the client.  Any changes required (or indicated in the config) will dynamically update the javascript client.
+Additionally, there is a place to put your company name or logo (Keep it
+classy, please!) into the configuration, which will appear at the bottom
+once a given test is finished.
 
 # Files
 
-Two new files are required for your site, at a minimum; and placed into your `/site/` directory of where your content will be served from. 
+Two new files are required for your site, at a minimum; and placed into your
+`/site/` directory of where your content will be served from.
+
 
 ## /site/config.js 
 
@@ -14,7 +19,9 @@ Used by: the main javascript client.
 
 You'll see an example in the content bundle, called `config.js.example`.
 
-Note, while this looks like JavaScript, this is really JSON - with a variable name of `MirrorConfig` in front.  Don't do fancy JavaScript tricks with this; as the various scripts (written in php, perl) won't handle it.
+Note, while this looks like JavaScript, this is really JSON - with a
+variable name of `MirrorConfig` in front.  Don't do fancy JavaScript tricks
+with this; as the various scripts (written in php, perl) won't handle it.
 
 ```JavaScript
 MirrorConfig = 
@@ -59,31 +66,31 @@ MirrorConfig =
 
 *site*: 
 
- * "name" :  the name to show on the web page.
- * "contact": name of the contact point (such as the ACME Company NOC)
- * "mailto": email address for the above contact.  used by the comment form; and remote audits.
+ * `name` :  the name to show on the web page.
+ * `contact`: name of the contact point (such as the ACME Company NOC)
+ * `mailto`: email address for the above contact.  used by the comment form; and remote audits.
 
 *load*: This defines where the URLs will test. 
 
- * "domain": this is the base DNS name that should be used for [InstallDNS].  Often the same as the site name.
- * "ipv4": your IPv4 address for this mirror site (if using load balancers, then the VIP)
- * "ipv6": same as above, but IPv6
+ * `domain`: this is the base DNS name that should be used for [InstallDNS].  Often the same as the site name.
+ * `ipv4`: your IPv4 address for this mirror site (if using load balancers, then the VIP)
+ * `ipv6`: same as above, but IPv6
 
 *footer*: 
 
- * "logo" -  if set, shows a logo at the bottom of the test.
- * "operator" - if set, gives a note about the operator at the bottom of the test.
- * "link" - if set, hyperlinks the operator name.
- * "html" - if set to a url such as "/site/footer.html", attempts to load that instead.  Note this must be on the same virtualhost.   
+ * `logo` -  if set, shows a logo at the bottom of the test.
+ * `operator` - if set, gives a note about the operator at the bottom of the test.
+ * `link` - if set, hyperlinks the operator name.
+ * `html` - if set to a url such as `/site/footer.html`, attempts to load that instead.  Note this must be on the same virtualhost.   
 
 *Please keep things classy.*
 
 *options*: 
 
- * "show_stats*  - comment out to hide the stats tab.  Alternately, set it to a differnt link.
- * "survey" - comment out if you don't plan on keeping stats.
- * "comment" - set to the comment form where you want feedback sent.
- * "ip" - where `mod_ip` answers.
+ * `show_stats`  - comment out to hide the stats tab.  Alternately, set it to a differnt link.
+ * `survey` - comment out if you don't plan on keeping stats.
+ * `comment` - set to the comment form where you want feedback sent.
+ * `ip` - where `mod_ip` answers.
 
 
 
@@ -116,19 +123,19 @@ PrivateConfig =
 ```
 
 *db* - Used by survey.php, and charting.  If you don't plan on doing survey.php (And showing charts of your testers), then you can (in `config.js`, comment out the survey line).  See also: InstallCharts
- * "host": where the mysql instance is
- * "db": the name of the database
- * "username": the username that has been granted r/w access 
- * "password": the password for the above username
+ * `host`: where the mysql instance is
+ * `db`: the name of the database
+ * `username`: the username that has been granted r/w access 
+ * `password`: the password for the above username
 
 *paths* - Used by charting.  Ignore if you're not charting.
- * "rrd': Location to store RRD files. 
- * "png": Location to write image files; should map to `/site/charts/` in the browser.
+ * `rrd`: Location to store RRD files. 
+ * `png`: Location to write image files; should map to `/site/charts/` in the browser.
 
 *google_translate* - if enabled and set with a key, then comment.php will do automatic translation.  Note that Google charges for the service.  This is particularly handy where a large number of comments come in each day, from all parts of the world.  Translation: really for test-ipv6.com 
- * "enable" -  set to 1 to enable translation
- * "language" - target language. must be a valid-to-google target name.
- * "key" - the key used (get this from google).
+ * `enable` -  set to 1 to enable translation
+ * `language` - target language. must be a valid-to-google target name.
+ * `key` - the key used (get this from google).
 
 
  

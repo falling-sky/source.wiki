@@ -1,7 +1,3 @@
-#summary mod_ip - Apache module for falling-sky.
-
-# mod_ip setup 
-
 Most of the logic for falling-sky is in the client-side JavaScript code. The
 web server clear has a role to play in delivering that code to the end user.
 
@@ -21,29 +17,16 @@ connected to; as well as to help with detecting IPv6 tunnel providers.
 
 # Downloading mod_ip 
 
-
+ * `rsync -av fsky@rsync.test-ipv6.com/stable/mod_ip .`
  * http://files.test-ipv6.com/mod_ip/stable/
- * `rsync fsky@rsync.test-ipv6.com/stable/mod_ip/`
 
 See [[DownloadOptions]] for a full list of options.
 
+# Installation
 
-# Building mod_ip 
-
-
-```
-    # after downloading a mod_ip-xxx.tgz from one of the web sites above
-    tar xfz fsky-mod_ip-version.tgz
-    cd fsky-mod_ip-version
-    ./configure
-    make
-    make install
-```
-
-or 
+This shows both grabbing the source using rsync, and the actual build.
 
 ```
-   # rsync
    rsync -av "fsky@rsync.test-ipv6.com:stable/mod_ip" . --delete
    cd ./mod_ip
    ./configure   
@@ -51,44 +34,21 @@ or
    make install  
 ```
 
+# Activation 
 
-After this is done, you'll want to update your Apache configuration to load mod_ip.so.  This is in my /usr/local/etc/apache22/httpd.conf (as an example).
+Something like this should be in your web server config; it should have been
+placed there automatically with `make install`.  The apache build system
+would have taken care of that for you.  Some platforms, however, do not (such
+as ubuntu), so you'll need to double check.
 
-```
-% grep mod_ip /usr/local/etc/apache22/httpd.conf
+```ApacheConfig
 LoadModule mod_ip_module      libexec/apache22/mod_ip.so
 ```
 
 
-If you are setting up a mirror of test-ipv6.com, the example web server configs will take care of setting up `/ip/` for you. 
+# Configuration
 
-If you're using `mod_ip` for your own projects, you'll need to configure it for your web site:
+Keep following the full set of installation instructions; but if
+you want a sneak peek, you can see how we configure mod_ip by
+reading [[InstallApacheVirtualHost]].
 
-
-```ApacheConf
-
-    <VirtualHost test-ipv6.com>
- ..
-
-    # mod_ip - reports IP address.  CGI arguements: callback= and fill=
-    # This is a custom module in the test-ipv6.com archive.
-    # This was implemented as a module for performance reasons.
-    # /ip/ is *the* single most requested element (9 or more times per client!)
- 
-   <LocationMatch ^/ip/?$>
-     SetHandler mod_ip
-    </locationMatch>
-
-..
-
-    </VirtualHost>
-
-```
-
-# Restart apache! 
-
-Depending on your OS, one of these might work:
- * `sudo /usr/local/sbin/apachectl restart`    or
- * `sudo svn httpd restart`
-
-If neither of those work, consult your operating system's manual; or even better, do a web search.
