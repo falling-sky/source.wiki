@@ -2,7 +2,6 @@
 
  * Install
    * [DownloadOptions]
-   * [InstallPrerequisites]
    * [InstallDNS]
    * [InstallApachePHP]
    * [InstallModIP]
