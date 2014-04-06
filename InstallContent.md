@@ -16,7 +16,7 @@ rsync is the preferred method.  See DownloadOptions for a full list of other opt
 
 
 ```Bash
-   rsync -av "fsky@rsync.test-ipv6.com:stable/content/." "/path/to/test-ipv6.example.com/."  --delete --exclude site
+rsync -av fsky@rsync.test-ipv6.com:stable/content/. /path/to/test-ipv6.example.com/.  --delete --exclude site
 ```
 
 
