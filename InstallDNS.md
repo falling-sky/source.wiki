@@ -13,6 +13,59 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+# Prep work
+
+## Identify a domain name to use
+
+This can be a dedicated domain; or a sub-domain off of your existing domain.
+Public mirrors are encouraged to follow the naming formats seen 
+at http://test-ipv6.com/mirrors.html . 
+
+## Identify your DNS servers
+
+Your existing DNS authoritative servers can be used for a part of this
+setup.  These would be the ones serving your existing domain names.
+
+## Identify the DNS serving software
+
+Bind 9 is recommended.  
+
+PowerDNS has been tested with mixed results.  While it can work,
+we found the scripted back end will not do a zone cut the way
+we expect and need it to.
+
+## Identify where you will run a new DNS server at
+
+Your IPv6-only DNS server **must** be different than your main DNS Servers.
+
+Your existing DNS servers are fine for the main zones;
+but you must deploy a new server that is IPv6-only.  Importantly,
+it can not be the same process or same set of IP addresses that 
+your existing DNS servers are using.
+
+*The Simple Way*
+
+If you have a dedicated VM for this mirror, then run your new IPv6-only DNS
+server on the same host.
+
+*The Also Simple Way*
+
+If this is a shared web server, but does not already run DNS, then you can
+use this server to configure the new IPv6-only DNS server.
+
+*The Completely Painful Way*
+
+If you have no choice but to run your new IPv6-only server on the same host that already has a DNS server, then you'll have to take several steps.
+
+ * Allocate a dedicated IPv6 address for DNS to use.
+ * Make sure the existing DNS server is configured to listen to all addresses _except_ the new IPv6 address.
+ * Configure a new DNS server instance 
+   * Different root directory
+   * Different configurations, different zone files
+   * Only listens to the new IPv6 address
+   * Starts up and stops distinct from the main DNS server
+
+
 # Setting up DNS for falling-sky
 
 
@@ -34,6 +87,8 @@ records, and AAAA records.  If you do not understand this, then please find
 someone who does - do not just blindly use the example directly as-is.
 
 ## Main zone
+
+This goes on your main DNS server(s).
 
 
 ```
@@ -117,11 +172,7 @@ More background on this is at http://code.google.com/p/falling-sky/issues/detail
 
 ## IPv6-only zone file
 
-This should be placed on your IPV6-only DNS server, separate from your main DNS servers.
-
-Operationally, this may be easier on separate hardware, or at least in separate virtual machines. If you must run these name servers on the same hardware as your main name servers, then be sure you are qualified to do so - if not, get help. These alternate name servers must bind to different IP addresses, and load different zone files. Be sure that these alternate name servers are authoritive for the NS entries as well as the various entries.
-
-Many people run the main zones on their "real" DNS servers; and run the v6ns zone only on the test-ipv6 mirror VM.
+This should be placed on your IPv6-only DNS server, separate from your main DNS servers.
 
 Example zone file data for "v6ns.test-ipv6.com" follows
 
@@ -148,10 +199,12 @@ v4        A     216.218.228.114
 ipv4        A     216.218.228.114
 ```
 
-## IPV6-only NS record
+## IPv6-only NS record
 
 
-You should also make sure your name servers are authoritive. "v6ns1.test-ipv6.com" follows. Note this has *only* AAAA records for the NS server.   This goes on your IPv6-only DNS server.
+You should also make sure your name servers are authoritive. 
+"v6ns1.test-ipv6.com" follows. Note this has *only* AAAA records for the NS server.  
+This goes on your IPv6-only DNS server.
 
 ```
 ; Zone example: v6ns1.test-ipv6.com
