@@ -214,6 +214,6 @@ If you have installed `mod_ip`, you can test the virtual host by trying to
 bring up `http://test-ipv6.example.com/ip/` (substitute the appropriate
 hostname).  You should see something like this:
 
-```ApacheConf
+```JavaScript
     callback({"ip":"203.0.113.1","type":"ipv4","subtype":"","padding":""})
 ```
