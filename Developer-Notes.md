@@ -1,5 +1,3 @@
-# Developer Notes
-
 This page is specifically for people who wish to make code changes, build the files after making their changes, and to potentially share their changes back with the project.
 
 ## Required Software
