@@ -1,25 +1,15 @@
-#summary Localization plan for falling-sky
-
-# Introduction 
-
 test-ipv6.com is proving to be a valuable asset to people debugging their
 connectivity.  However, not everyone in the world speaks English; as such,
 it is desirable to have support for other languages.
 
-## Under Construction 
+**We are looking for people to help with translation, as well as proofreaders.**
 
-We have recently moved all strings out to industry standard gettext .po
-files.  We are still identifying what manner we want to have people edit and
-contribute.  If you are interested in helping set this direction, contact
-me.
+If you're interested, please sign up at https://crowdin.net/project/falling-sky .  Let me know afterwords, and I'll add you officially :-).
 
-## The Future 
+Edits and approvals will not be seen on the web site immediately; they still require me to pull the translations and then push a new build.  At some point I hope to fully automate test builds 
 
-We plan on using an online service (in debate is which one) to host the
-template files, and web based editing of translations.  While this will
-require some technical skills relating to using the Internet, it won't
-require programming by the translators.  Nor will it require a build
-environment.
+Note that if your language is not listed there, but you wish to contribute, ping jfesler@test-IPv6.com to add your language for you.
+
 
 ---
 jason fesler, jfesler@test-ipv6.com
