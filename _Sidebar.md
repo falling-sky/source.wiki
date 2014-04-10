@@ -16,7 +16,6 @@
    * [[Community]]
    * [[MailingList]]
    * [[LocalizationPlan]]
-   * [[LocalizationOwners]]
  * New Mirrors
    * [[MirrorOpportunities]]
    * [[MirrorOSRequirements]]
