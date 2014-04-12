@@ -8,7 +8,7 @@ Even though we have initial translations on several languages.. the project has 
 
 If you're interested, please sign up at https://crowdin.net/project/falling-sky .  Let me know afterwords, and I'll add you officially :-).
 
-Edits and approvals will not be seen on the web site immediately; they still require me to pull the translations and then push a new build.  At some point I hope to fully automate test builds 
+Edits can be previewed at http://i18n.test-ipv6.com ; the preview site is rebuilt every 15 minutes.  I still need to approve commits to the project; so they won't go live on the master site or mirrors immediately.
 
 Note that if your language is not listed there, but you wish to contribute, ping jfesler@test-IPv6.com to add your language for you.
 
