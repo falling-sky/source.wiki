@@ -1,5 +1,3 @@
-DRAFT - not ready for publishing.
-
 If you’re ..
 
 *  working at a large ISP
