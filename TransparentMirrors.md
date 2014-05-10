@@ -14,11 +14,11 @@ I would *love* to help you set up a transparent mirror of "test-IPv6.com".  What
 
 This solves the capacity concerns for me; and provides a better user experience for your customers, since the network is entirely within your control.
 
-The same server *can*, at your discretion, also be given a name such as test-IPv6.example.com (Comcast does this - test-ipv6.comcast.net) - making the mirror useable by anyone who wants to use it intentionally from a foreign network.  
+The same server _can_, at your discretion, also be given a name such as test-IPv6.example.com (Comcast does this - test-ipv6.comcast.net) - making the mirror useable by anyone who wants to use it intentionally from a foreign network.  
 
 If you're interested, please contact Jason Fesler &lt;jfesler@gigo.com&gt;
 
-*Existing regional mirror operators*:  If you’re willing to take traffic (transparently, as test-ipv6.com) on behalf of your peering neighbors, let me know.
+**Existing regional mirror operators**:  If you’re willing to take traffic (transparently, as test-ipv6.com) on behalf of your peering neighbors, let me know.
 * When ran transparently, the user's stats are sent from the users browser to my server in the US
   * Web server logs store IP address
   * Database stores the user's browser info and the summary of the test results
