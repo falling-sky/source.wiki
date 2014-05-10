@@ -28,4 +28,3 @@ If you're interested, please contact Jason Fesler &lt;jfesler@gigo.com&gt;
 * And we'll need to add another virtual host to your existing mirror.
 
 -jason
-
