@@ -1,12 +1,31 @@
 DRAFT - not ready for publishing.
 
-If you’re working at a large ISP with actual deployment.. I’d love to help you set up a transparent mirror (acting as “test-ipv6.com”), to be used by your customers.   It only requires VMs on your dualstack network, plus DNS/ACLs.  For you, it means controlling the user experience using this site; as well as removing any capacity concerns.  For me, it means the same thing.  Win, win.  More info at http://github.com/falling-sky/source/wiki/TransparentMirrors .
+If you’re ..
 
+*  working at a large ISP
+*  doing real IPv6 deployment
+*  or considering using “helpdesk.test-ipv6.com” with customers 
 
+I would *love* to help you set up a transparent mirror of "test-IPv6.com".  What this means:
 
-[This last bit will mostly move to a wiki page on github.]
+* You provide resources to run the mirror
+* I route customers visiting "test-ipv6.com"  to this dedicated mirror, based on your BGP ASN number(s)
+* Customer stats still contribute to global "test-ipv6.com" stats
 
+This solves the capacity concerns for me; and provides a better user experience for your customers, since the network is entirely within your control.
 
-If you’re working at a large ISP with actual IPv6 deployment… I’d love to help you set up a private mirror for your customers (based on BGP ASN).  Private in the sense that only your customers will hit it; but it’ll look/feel like mine.  It only requires VMs on your dualstack network, plus DNS/ACLs.  For you, it means controlling the user experience using this site; as well as removing any capacity concerns.  For me, it means the same thing.  Win, win.
+The same server *can*, at your discretion, also be given a name such as test-IPv6.example.com (Comcast does this - test-ipv6.comcast.net) - making the mirror useable by anyone who wants to use it intentionally from a foreign network.  
 
-Existing regional mirror operators:  If you’re willing to take traffic (transparently, as test-ipv6.com) on behalf of your peering neighbors, let me know.  European operators *may* need to abstain, or at least consult their A29 team, on the consequences of anonymous stats being posted back to the US.  No cookies are used; but I do use web server logs and the database does store browser user agent strings plus test results (ie, “ipv4 only”, “dualstack”, etc).
+If you're interested, please contact Jason Fesler &lt;jfesler@gigo.com&gt;
+
+*Existing regional mirror operators*:  If you’re willing to take traffic (transparently, as test-ipv6.com) on behalf of your peering neighbors, let me know.
+* When ran transparently, the user's stats are sent from the users browser to my server in the US
+  * Web server logs store IP address
+  * Database stores the user's browser info and the summary of the test results
+  * Cookies are not used
+  * EU companies should consider talking to their Article 29 lawyer/solicitor before proceeding.
+* I'll need the list of your peer's ASNs
+* And we'll need to add another virtual host to your existing mirror.
+
+-jason
+
