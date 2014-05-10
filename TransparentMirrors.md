@@ -1,3 +1,5 @@
+DRAFT - not ready for publishing.
+
 If you’re working at a large ISP with actual deployment.. I’d love to help you set up a transparent mirror (acting as “test-ipv6.com”), to be used by your customers.   It only requires VMs on your dualstack network, plus DNS/ACLs.  For you, it means controlling the user experience using this site; as well as removing any capacity concerns.  For me, it means the same thing.  Win, win.  More info at http://github.com/falling-sky/source/wiki/TransparentMirrors .
 
 
