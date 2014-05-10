@@ -16,7 +16,10 @@ The same server _can_, at your discretion, also be given a name such as test-IPv
 
 If you're interested, please contact Jason Fesler &lt;jfesler@gigo.com&gt;
 
+Note that if there is a lot of simultaneous interest, I may have to prioritize which mirrors I work on first.  This site is something I do to give to the community; but is not my day job.  As such I really do want to focus on the largest operators that will make a significant difference in helping "test-ipv6.com" both operate well and scale. 
+
 **Existing regional mirror operators**:  If you’re willing to take traffic (transparently, as test-ipv6.com) on behalf of your peering neighbors, let me know.
+
 * When ran transparently, the user's stats are sent from the users browser to my server in the US
   * Web server logs store IP address
   * Database stores the user's browser info and the summary of the test results
