@@ -7,7 +7,6 @@
    * [[InstallApacheVirtualHost]]
    * [[InstallProjectConfigFile]]
    * [[InstallCharts]]
-   * [[StayCurrent]]
    * [[Validation]]
    * [[BecomeAnOfficialMirror]]
  * Developers
