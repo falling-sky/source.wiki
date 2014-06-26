@@ -80,131 +80,16 @@ example ignores the distributed .htaccess files.  Do this if you have less
 trust during updates.  Recommend..  only for the truly paranoid.  Otherwise,
 this is just more work in the long run.
 
-*By using the long config, you'll not track language additions or other updates*.
+You can view the example-long.conf online here:
+[http://test-ipv6.com/vhost-long.conf.example](http://test-ipv6.com/vhost-long.conf.example)
 
+(We are no longer showing it directly on the wiki, as the wiki can be out of date).
 
-```ApacheConf
-
-#####################################################################
-# Example virtual host configuration file, without .htaccess files. #
-#####################################################################
-
-
-<VirtualHost *:80>
-ServerName test-ipv6.example.com
-ServerAlias *.test-ipv6.example.com
-ServerAlias 192.0.2.1
-ServerAlias 2001:DB8::1
-
-DocumentRoot /usr/local/www/data/virt/test-ipv6.example.com
-<Directory /usr/local/www/data/virt/test-ipv6.example.com>
-AllowOverride None
-</Directory>
-
-
-# Enable etags.  Improve cachability of
-# most stuff.
-FileETag MTime
-
-# Apache built in cookie tracking.
-# We use this to record only the most recent submission from a given browser,
-# to avoid stuffing the ballot box on the survey.
-CookieExpires "24 hours"
-CookieStyle RFC2109
-CookieTracking on
-
-################################################################
-# Negotiation                                                  #
-################################################################
-
-Options +MultiViews
-LanguagePriority en-us en 
-ForceLanguagePriority prefer fallback
-
-################################################################
-# Languages                                                    #
-################################################################
-
-AddLanguage en-us .en-us
-AddLanguage fr .fr
-AddLanguage zh-cn .zh-cn
-AddLanguage cs .cs
-AddLanguage de .de
-AddLanguage hu-hu .hu-hu
-AddLanguage nb-no .nb-no
-AddLanguage sv .sv
-AddLanguage pt-br .pt-br
-AddLanguage ja-jp .ja-jp
-AddLanguage ru .ru
-AddLanguage nl .nl
-AddLanguage hr .hr
-
-
-################################################################
-# file types                                                   #
-################################################################
-
-AddType "text/html;charset=UTF-8" .html
-AddType "text/javascript;charset=UTF-8" .js
-AddType "text/css;charset=UTF-8" .css
-RemoveType .gz
-AddEncoding x-gzip .gz
-
-#EOF
-
-################################################################
-# Hide private files                                           #
-################################################################
-
-<FilesMatch "private">
-order allow,deny
-deny from all
-</FilesMatch>
-
-#####################################################################
-# Help with auditing remote mirrors to see which version of these   #
-# Apache config files are being used by creating an artificial HTTP #
-# redirect back to the main page                                    #
-#                                                                   #
-#####################################################################
-Redirect 307 /htrev/ /?htrev=1151-566c7485c9f6198cedbae242049a8c78
+*By using the long config, you'll not track language additions or other updates*.  You'll be expected to (somehow) keep track of changes.  By failing to do so, you may actually break functionality on the site.  We strongly recommend using the short method instead, and allowing the bundled .htaccess file to do the job.
 
 
 
 
-<Location /ip/>
-# mod_ip - reports IP address.
-# arguments
-#
-#  callback=functionname
-#   fill=1600    to pad to 1600 bytes
-#   asn=1        to get ASN details of the IP address, including ISP name
-
- SetHandler mod_ip
-
-
-</Location>
-
-<Location /images/>
- FileETag none
- ExpiresActive off
- Header append Expires "Mon, 01 Jan 2035 00:00:00 GMT"
- RequestHeader unset If-Modified-Since
-
-</Location>
-
-<Location /images-nc/>
- FileETag none   
- ExpiresActive off
- Header append Expires "Thu, 01 Jan 1971 00:00:00 GMT"
- RequestHeader unset If-Modified-Since
-
-</Location>
-
-
-</VirtualHost>
-
-```
 
 
 ## "Transparent" Proxy
