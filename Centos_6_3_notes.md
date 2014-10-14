@@ -145,7 +145,6 @@ $TTL     360
 
           NS    ns1.test-ipv6.ams.vr.org. 
            AAAA  2607:f740:d::f77
-           A  208.111.44.226
 aaaa      AAAA  2607:f740:d::f77
 ds      AAAA  2607:f740:d::f77
 ds      A  208.111.44.226
