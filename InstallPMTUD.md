@@ -1,4 +1,5 @@
-# mtu1280d - Forcing clients to validate connections through "tunneled" connections and verifying PMTUD works
+# mtu1280d
+## Forcing clients to validate connections through "tunneled" connections and verifying PMTUD works
 
 A new feature (Feb 2015) of falling-sky is to do a more aggressive "large packet" test.  A new daemon (coupled with linux ip6tables rules) can create an artificial "Packet Too Big" message, to aggressive test any client who has anything larger than the standard MTU size of 1280.
 
