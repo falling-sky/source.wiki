@@ -8,9 +8,8 @@
    * [[InstallProjectConfigFile]]
    * [[InstallCharts]]
    * [[Validation]]
+   * [[InstallPMTUD]] (NEW)
    * [[BecomeAnOfficialMirror]]
- * Install PMTUD Check
-   * [[InstallPMTUD]]
  * Developers
    * [[Developer-Notes]]
  * Community
