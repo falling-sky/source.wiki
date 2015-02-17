@@ -9,6 +9,8 @@
    * [[InstallCharts]]
    * [[Validation]]
    * [[BecomeAnOfficialMirror]]
+ * Install PMTUD Check
+   * [[InstallPMTUD]]
  * Developers
    * [[Developer-Notes]]
  * Community
