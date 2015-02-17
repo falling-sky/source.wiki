@@ -126,3 +126,14 @@ In your /site/config.js of your web directory, find the "options" section, and a
   },
 ...
 ```
+
+## Final Browser Test
+
+ * Point your browser at your mirror site.
+ * Go to "Tests Run"
+ * Go to "Technical Info"
+ * Verify that "Test IPv6 large packet" shows "mtu1280.test-ipv6.domain.com" and success
+
+## Final Request
+
+Please let jfesler@test-ipv6.com know that you've installed this additional feature.  The intent is that when enough mirrors install this, to (politely) compel remaining mirror operators to do the same, or be removed from the official mirrors list.  This is to provide a uniform test and scoring system for all sites globally.  (The fact that the master site has had this feature for 3 months, and mirrors NOT.. has been confusing to end users!)
