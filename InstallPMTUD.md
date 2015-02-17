@@ -81,6 +81,47 @@ And then rules go in `/etc/iptables/rules.v4` and `/etc/iptables/rules.v6` .
 
 ### Example rule
 
+You'll need to add into your INPUT chain a rule that intercepts all packets
+to your new mtu1280.test-ipv6.example.com, where the packet size is over 1280 bytes long.  On match, packets should be sent to a NFQUEUE, on queue number 1280.  (1280 is the default queue number for mtu1280d to listen to.)
+
 ```
--A INPUT -d **2001:470:1f04:d63::2/128** -m length --length 1281:65535 -j NFQUEUE --queue-num 1280
+-A INPUT -d 2001:db1::2/128 -m length --length 1281:65535 -j NFQUEUE --queue-num 1280
+```
+
+Adjust the IPv6 address to match what you assigned to your host.
+
+## Confirmation
+
+Confirmation requires a separate IPv6 enabled host, that can run "curl" and "tcpdump".   Linux can work; I've also used my Mac.
+
+### tcpdump
+
+Run this on your client host.  Adjust the IPv6 address to match your new mtu1280 IPv6 address.
+
+```
+sudo tcpdump -i eth0 -vvv 'host 2001:db1::2 or (ip6 and icmp6 and ip6[40] = 2)'
+```
+### curl
+
+Run this on the same client host.  Adjust the hostname
+
+
+```
+curl
+   'http://mtu1280.test-ipv6.example.com/ip/?size=1600&fill=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+
+## Update your Mirror Site Config!
+
+In your /site/config.js of your web directory, find the "options" section, and add a new "v6mtu" option.  The value of this option is your new hostname.  Make sure that all options end in a comma; except the last option.
+
+```
+...
+  "options": {
+    ...
+    "ip": "/ip/",
+    "v6mtu": "mtu1280.test-ipv6.com"
+  },
+...
 ```
