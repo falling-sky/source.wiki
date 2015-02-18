@@ -184,6 +184,29 @@ curl
    'http://mtu1280.test-ipv6.example.com/ip/?size=1600&fill=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
+You should see, the first time you run it, 
+```
+16:32:10.360612 IP6 (hlim 64, next-header TCP (6) payload length: 1415) <client>.57439 > <mtu1280>.http: Flags [P.], cksum 0x7c97 (incorrect -> 0x978b), seq 1:1384, ack 1, win 27, options [nop,nop,TS val 456950338 ecr 479507444], length 1383
+...
+16:32:10.369367 IP6 (hlim 252, next-header ICMPv6 (58) payload length: 1240) <mtu1280> > <client>: [icmp6 sum ok] ICMP6, packet too big, mtu 1280
+```
+
+The "packet too big" will be in response to the first TCP packet to that host where the payload length is more than 1280.
+
+The second time you run the curl command, you'll see no packet too big - but you'll also see no packets larger than 1280 bytes.  This is due to your client host remembering the MTU.  The length of time this is remembered varies from OS to OS.
+
+This should work:
+```
+ping6 -c 3 -s 1200  mtu1280.test-ipv6.example.com
+```
+
+This should either give Packet Too Big messages, or simply show as unresponsive:
+
+```
+ping6 -c 3 -s 1400  mtu1280.test-ipv6.example.com
+```
+
+
 
 ## Update your Mirror Site Config!
 
@@ -202,6 +225,7 @@ In your /site/config.js of your web directory, find the "options" section, and a
 ## Final Browser Test
 
  * Point your browser at your mirror site.
+ * Shift-Reload the browser (to clear out any cached  /site/config.js)
  * Go to "Tests Run"
  * Go to "Technical Info"
  * Verify that "Test IPv6 large packet" shows "mtu1280.test-ipv6.domain.com" and success
