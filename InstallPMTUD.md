@@ -88,34 +88,10 @@ jfesler  28940  0.0  0.0  11744   884 pts/1    S+   13:28   0:00 grep mtu1280d
 
 ## Update ip6tables
 
-This is something that is very site specific.  You'll need to identify how your OS  will persistently keep (and manage) iptables and ip6tables rules.
+This is something that is very site specific.  You'll need to identify how your OS  will persistently keep (and manage) iptables and ip6tables rules. 
 
-This is what jfesler does on ubuntu:
-
-```bash
-guest% cat /etc/rc.local 
-#!/bin/sh -e
-#
-# rc.local
-#
-# This script is executed at the end of each multiuser runlevel.
-# Make sure that the script will "exit 0" on success or any other
-# value on error.
-#
-# In order to enable or disable this script just change the execution
-# bits.
-#
-# By default this script does nothing.
-
-iptables-restore /etc/iptables/rules.v4
-ip6tables-restore /etc/iptables/rules.v6
-exit 0
-```
-
-And then rules go in `/etc/iptables/rules.v4` and `/etc/iptables/rules.v6` .
-
-RedHat: "On my RHEL6 system, persistent rules go in  /etc/sysconfig/ip6tables"
-
+  * Debian/Ubuntu: consider the "iptables-persistent" package, which runs `iptables-restore /etc/iptables/rules.v4` and `ip6tables-restore /etc/iptables/rules.v6` on boot.
+  * RedHat/Centos: consider enabling the "iptables" and "ip6tables" services; these will on boot run `iptables-restore /etc/sysconfig/iptables` and `ip6tables-restore /etc/sysconfig/ip6tables`
 
 ### Example iptables rules
 
