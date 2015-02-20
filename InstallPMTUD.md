@@ -43,7 +43,7 @@ Red Hat:
 
 Add to `/etc/sysconfig/network-scripts/ifcfg-eth0`:
 ```
-IPV6ADDR_SECONDARIES=2001:db1::1
+IPV6ADDR_SECONDARIES=2001:db8:1:18::1280
 ```
 
 Debian/Ubuntu:
@@ -63,7 +63,7 @@ iface eth0 inet6 static
 
  * Some people have their apache configuration `Listen` to explicit IP addresses.  If this is the case for you, be sure to add the additional Listen statement.
  * You'll need to make sure that there is a new "Listen" statement that listens to your new IPv6 address.
- * You'll need to find your existing VirtualHost configuration; and add "ServerAlias 2001:db1::1" (substitute your new IPv6 address)
+ * You'll need to find your existing VirtualHost configuration; and add "ServerAlias 2001:db8:1:18::1280" (substitute your new IPv6 address)
  * Restart apache
  * Make sure that curl http://mtu1280.test-ipv6.example.com/ip/  works  .  If not, debug this before proceeding.
 
@@ -126,11 +126,11 @@ RedHat: "On my RHEL6 system, persistent rules go in  /etc/sysconfig/ip6tables"
 
 ### Example iptables rules
 
-You're going to need to add 3 rules total.  The first rule goes in the mangle table; this is the rule that routes all large packets to mtu1280d to inspect and mark.  The second rule will actively drop the marked large packets.
+You're going to need to add 2 rules.  The first rule goes in the mangle table; this is the rule that routes all large packets to mtu1280d to inspect and mark.  The second rule will actively drop the marked large packets.
 
 ```
-iptables -t mangle -A PREROUTING -d 2001:470:1:18::1280/128 -m length --length 1281:65535 -m comment --comment "Mark packets using mtu1280d as small enough (1280) or too big (1281)" -j NFQUEUE --queue-num 1280
-iptables -A INPUT -m mark --mark 0x501 -m comment --comment "Drop packets marked 1281  (too big)" -j DROP
+ip6tables -t mangle -A PREROUTING -d 2001:db8:1:18::1280/128 -m length --length 1281:65535 -m comment --comment "Mark packets using mtu1280d as small enough (1280) or too big (1281)" -j NFQUEUE --queue-num 1280
+ip6tables -A INPUT -m mark --mark 0x501 -m comment --comment "Drop packets marked 1281  (too big)" -j DROP
 ```
 
 Adjust the IPv6 address to match what you assigned to your host.
@@ -172,7 +172,7 @@ Confirmation requires a separate IPv6 enabled host, that can run "curl" and "tcp
 Run this on your client host.  Adjust the IPv6 address to match your new mtu1280 IPv6 address.
 
 ```
-sudo tcpdump -i eth0 -vvv 'host 2001:db1::2 or (ip6 and icmp6 and ip6[40] = 2)'
+sudo tcpdump -i eth0 -vvv 'host 2001:db8:1:18::1280 or (ip6 and icmp6 and ip6[40] = 2)'
 ```
 ### curl
 
