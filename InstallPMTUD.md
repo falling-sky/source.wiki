@@ -2,13 +2,6 @@
 ## Forcing clients to validate connections through "tunneled" connections and verifying PMTUD works
 
 
-```
- ____       _        _ 
-| __ )  ___| |_ __ _| |
-|  _ \ / _ \ __/ _` | |
-| |_) |  __/ || (_| |_|
-|____/ \___|\__\__,_(_)
-```
 **These instructions are considered beta.  Please share improvements back for others!**  You can either send comments to jfesler@gigo.com; or if significant edits are suggested, open an account on github.com and let me know your ID.  I'll grant you write access to edit directly.  Thanks!
 
 
