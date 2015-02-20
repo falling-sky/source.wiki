@@ -61,6 +61,7 @@ iface eth0 inet6 static
 
 ## Apache configuration
 
+ * First check to see if http://mtu1280.test-ipv6.example.com works. If this works, you can skip the Apache configuration. Otherwise..
  * Some people have their apache configuration `Listen` to explicit IP addresses.  If this is the case for you, be sure to add the additional Listen statement.
  * You'll need to make sure that there is a new "Listen" statement that listens to your new IPv6 address.
  * You'll need to find your existing VirtualHost configuration; and add "ServerAlias 2001:db8:1:18::1280" (substitute your new IPv6 address)
@@ -81,8 +82,7 @@ sudo make install upstart
 Depending on your platform, you may need to use `sudo make install init.d` instead.
 
 At this point you'll need to start the daemon.  One of these should work:
- * `sudo service mtu1280d start` (upstart, ubuntu) 
- * `sudo start mtu1280d` (reported for Red Hat)
+ * `sudo start mtu1280d` (upstart)
  * `sudo /etc/init.d/mtu1280d start" (init.d)
 
 Make sure the daemon is listening.  Use "ps".   init.d users may see an additional "-d" flag in the command line.
