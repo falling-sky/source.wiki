@@ -3,14 +3,14 @@
 
 
 ```
- ____  ____      _    _____ _____ _ 
-|  _ \|  _ \    / \  |  ___|_   _| |
-| | | | |_) |  / _ \ | |_    | | | |
-| |_| |  _ <  / ___ \|  _|   | | |_|
-|____/|_| \_\/_/   \_\_|     |_| (_)
-                                    
+ ____       _        _ 
+| __ )  ___| |_ __ _| |
+|  _ \ / _ \ __/ _` | |
+| |_) |  __/ || (_| |_|
+|____/ \___|\__\__,_(_)
 ```
-**Not ready for use yet**
+**These instructions are considered beta.  Please share improvements back for others!**  You can either send comments to jfesler@gigo.com; or if significant edits are suggested, open an account on github.com and let me know your ID.  I'll grant you write access to edit directly.  Thanks!
+
 
 
 
@@ -232,4 +232,7 @@ In your /site/config.js of your web directory, find the "options" section, and a
 
 ## Final Request
 
-Please let jfesler@test-ipv6.com know that you've installed this additional feature.  The intent is that when enough mirrors install this, to (politely) compel remaining mirror operators to do the same, or be removed from the official mirrors list.  This is to provide a uniform test and scoring system for all sites globally.  (The fact that the master site has had this feature for 3 months, and mirrors NOT.. has been confusing to end users!)
+Please let jfesler@test-ipv6.com know that you've installed this additional feature.  Jason will intentionally use a broken PMTUD host to verify that a large request fails.  It will also allow tracking of how many sites are now running the new feature.
+
+The intent is that when enough mirrors install this, to (politely) compel remaining mirror operators to do the same, or be removed from the official mirrors list.  This is to provide a uniform test and scoring system for all sites globally.  (The fact that the master site has had this feature for 3 months, and mirrors NOT.. has been confusing to end users!)
+
