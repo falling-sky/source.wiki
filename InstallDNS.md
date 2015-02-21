@@ -3,6 +3,7 @@
 **Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
 
 - [Prep work](#prep-work)
+        - [Identify web server to use](#identify-web-server-to-use)
         - [Identify IP addresses to use](#identify-ip-addresses-to-use)
 	- [Identify a domain name to use](#identify-a-domain-name-to-use)
 	- [Identify your DNS servers](#identify-your-dns-servers)
@@ -20,6 +21,15 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Prep work
+
+
+## Identify web server to sue
+
+It is possible to deploy this to your main web server.  However, you should not do this if your web server is also your DNS server.  In particular we must have a distinct IP address for the "v6 only" DNS server; and this is much more complicated if your environment tries to do everything on a single box.
+
+Strongly consider a dedicated VM instead.  This VM can run the "v6 only" DNS server; and limits the fault domain such that if any one piece fails, chances are all the pieces failed anyways (Same VM).  This VM will also make it easier to seek outside help if desired, since a dedicated VM won't expose your customer data.
+
+A dedicated VM does not have to be large.  Single CPU, gig of ram, 20 gigs of space is plenty for most mirrors. 
 
 ## Identify IP addresses to use
 
@@ -205,14 +215,14 @@ $TTL     360
           NS    v6ns1.test-ipv6.com.   // IPv6 only NS records. 
           MX 10 goat.gigo.com.
           MX 20 mx2.gigo.com.
-aaaa      AAAA  2001:470:1:18::2              
-ds        AAAA  2001:470:1:18::2              
-ds        A     216.218.228.114
-a         A     216.218.228.114
-v6      AAAA  2001:470:1:18::2              
-ipv6        AAAA  2001:470:1:18::2              
-v4        A     216.218.228.114
-ipv4        A     216.218.228.114
+aaaa      AAAA  2001:db8::2              
+ds        AAAA  2001:db8::2              
+ds        A     192.0.2.1
+a         A     192.0.2.1
+v6      AAAA  2001:db8::2              
+ipv6        AAAA  2001:db8::2              
+v4        A     192.0.2.1
+ipv4        A     192.0.2.1
 ```
 
 ## IPv6-only NS record
@@ -235,7 +245,7 @@ $TTL     360
           NS    v6ns1.test-ipv6.com.   // IPv6 only NS records. 
           MX 10 goat.gigo.com.
           MX 20 mx2.gigo.com.
-          AAAA  2001:470:1:18::1000  
+          AAAA  2001:db::2  
 ```
 
 # Validation
