@@ -63,7 +63,8 @@ You'll find this in the main content's `/example-short.conf`.  Note that this ex
 ServerName test-ipv6.example.com
 ServerAlias *.test-ipv6.example.com
 ServerAlias 192.0.2.1
-ServerAlias 2001:DB8::1
+ServerAlias 2001:db8::1
+ServerAlias 2001:db8::1280
 
 DocumentRoot /usr/local/www/data/virt/test-ipv6.example.com
 <Directory /usr/local/www/data/virt/test-ipv6.example.com>
