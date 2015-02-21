@@ -7,6 +7,7 @@ mid-level System Administration or Dev Ops skills.
 You'll also need:
   - root
   - firewall access
+  - one IPv4 address, two IPv6 addresses.  
   - dns server access
   - ability to install new dns servers
   - not be afraid of perl, php
@@ -23,7 +24,8 @@ r/w access to update the wiki.
 While it is possible to run this on a shared web server, it is usually going
 to be easier to run it on at least a dedicated Virtual Machine (VM). You'll
 need to not only new virtual hosts, but you'll need to be able to run
-a custom Apache module; and possibly even a DNS server on the same host.
+a custom Apache module; and possibly even a DNS server on the same host. 
+You'll also need to run a custom daemon and run modified ip6tables firewall rules.
 
 
 ## Make sure you have root level acess.
@@ -34,8 +36,8 @@ DNS server install and configuration, firewall configuration, and such.
 ## Make sure you have Native IPv6 
 
 Make sure that the host or VM you plan on using has native IPv6.
-Specifically, this should not be tunneled from TunnelBroker or from Sixxs.
-It should be native, and able to support a full MTU of 1500.
+Specifically, _this should not be tunneled_ from TunnelBroker or from Sixxs.
+**It should be native**, and able to support a full MTU of 1500.
 
 Make sure that you can successfully run these commands:
  *  `curl http://ipv6.test-ipv6.com/ip/` 
@@ -86,10 +88,15 @@ with other web sites.
 ## Configure the mirror
 
 [[InstallProjectConfigFile]] documents what changes you need to make
-to the site's /site/config.js and /site/private.js files.  These will
+to the site's `/site/config.js` and `/site/private.js` files.  These will
 be used to tell the JavaScript application where your mirror is, what
 IP addresses it has, the mirror operator's contact details, and 
 possibly even the operator's company logo.
+
+## Install and configure PMTUD testing feature
+
+[[InstallPMTUD]] documents a new daemon to be installed; along with
+firewall changes and config changes to `/site/config.js`.  This feature will give better indication to clients with broken Path MTU Detection, by emulating a path with a smaller MTU of just 1280 bytes (IPV6 legal minimum).  This feature is expected to become a requirement for new mirrors.   As most mirrors get updated, the documentation on this site will be streamlined to favor the new install vs updating the existing install.
 
 ## Configure charts (optional).
 
@@ -151,4 +158,3 @@ See the [[LocalizationPlan]] for more details.
 See [[Developer Notes]] if you want to review the source code, make changes,
 commit to the project, or otherwise adapt the project to your organization's
 needs.
-
