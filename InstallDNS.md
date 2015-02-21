@@ -3,6 +3,7 @@
 **Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
 
 - [Prep work](#prep-work)
+        - [Identify IP addresses to use](#identify-ip-addresses-to-use)
 	- [Identify a domain name to use](#identify-a-domain-name-to-use)
 	- [Identify your DNS servers](#identify-your-dns-servers)
 	- [Identify the DNS serving software](#identify-the-dns-serving-software)
@@ -19,6 +20,15 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Prep work
+
+## Identify IP addresses to use
+
+This project requires 1 IPv4 address, as well as 2 IPv6 addresses.
+This documentation will use these for examples; search/replace to substitute your local values.
+
+ * 192.0.2.1 - Main IPv4 address. Can be shared with other virtual hosts
+ * 2001:db::2 - Main IPv6 address.  Can be shared with other virtual hosts
+ * 2001:db8::1280 - PMTUD test address.  Must not be shared with other virtual hosts
 
 ## Identify a domain name to use
 
@@ -112,23 +122,24 @@ $TTL     360
           MX 20 mx2.gigo.com.
 
 ; Main web site is IPv4 only at this time.
-          A     216.218.228.114
+          A     192.0.2.1
 www       CNAME @
 
 ; Specific records for the falling-sky tests
-aaaa      AAAA  2001:470:1:18::2    ; IPv6 only test
-a         A     216.218.228.114     ; IPv4 only test
-ds        A     216.218.228.114     ; Dual stack test
-ds        AAAA  2001:470:1:18::2    ; Dual stack test
+aaaa      AAAA  2001:db8::2    ; IPv6 only test
+a         A     192.0.2.1     ; IPv4 only test
+ds        A     192.0.2.1     ; Dual stack test
+ds        AAAA  2001:db8::2    ; Dual stack test
+mtu1280   AAAA  2001:db8::1280 ; PMTUD test 
 
 ; One of the tests is specifically for reaching an IPv6-only DNS authoritative server
 v6ns      NS    v6ns1               ; Pointer to alternate DNS server for IPv6 only
-v6ns1     AAAA  2001:470:1:18::1000 ; AAAA record for alternate DNS server for IPv6 only
+v6ns1     AAAA  2001:db8::2 ; AAAA record for alternate DNS server for IPv6 only
 
 ; If you enable buggydns1_check
 ; see the checks-buggydns1.txt document to see what to use.
 ; This should NOT be enabled if your IPv4 address is in 32.0.0.0-63.255.255.255
-buggydns1 AAAA  d8da:e472:d8da:e472:d8da:e472:d8da:e472
+buggydns1 AAAA  c000:0201:c000:0201:c000:0201:c000:0201
 
 
 ; Convenience names - for IPv4-only
