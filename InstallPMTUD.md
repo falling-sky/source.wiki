@@ -5,16 +5,11 @@
 **These instructions are considered beta.  Please share improvements back for others!**  You can either send comments to jfesler@gigo.com; or if significant edits are suggested, open an account on github.com and let me know your ID.  I'll grant you write access to edit directly.  Thanks!
 
 
-
-
-
-
-
 A new feature (Feb 2015) of falling-sky is to do a more aggressive "large packet" test.  A new daemon (coupled with linux ip6tables rules) can create an artificial "Packet Too Big" message, to aggressive test any client who has anything larger than the minimum MTU size of 1280.
 
 To do this test, we need additional work to a base install of falling-sky:
 
-   * Additional IPv6 address allocated
+   * Additional IPv6 address allocated (as "deprecated", `preferred_lft 0`)
    * Installed on your primary host
    * DNS name:  mtu1280.test-ipv6.example.com  (AAAA records only)
    * Firewalls, if any, permit port 80 to this new IP address
@@ -26,30 +21,15 @@ The benefit to all of this is not having to run an artificial IPv6 tunnel just t
 ## Host Configuration
 
  * Allocate IPv6 address for your VM's subnet
- * Configure the host to use this additional IPv6 address (This is OS specific)
+ * Edit `/etc/rc.local` to configure the IPv6 address as a deprecated address.  This will allow for the new address to be used for incoming connections; but stop from using it for outgoing connections.
+```
+ip -6 addr add 2001:db8:1:18::1280/64 dev eth0 preferred_lft 0
+```
  * Make sure the name is similar to your existing falling-sky hostnames, only starting with "mtu1280".  For example, "mtu1280.test-ipv6.example.com" for people running as a subdomain off of example.com.
+ * Run the command above manually; or reboot to truly validate your /etc/rc.local changes
  * Make sure this new address is ping6-able from another host.
 
-### Additional IP address configurations
-
-Red Hat:
-
-Add to `/etc/sysconfig/network-scripts/ifcfg-eth0`:
-```
-IPV6ADDR_SECONDARIES=2001:db8:1:18::1280
-```
-
-Debian/Ubuntu:
-Modify `/etc/network/interfaces` to add `pre-up` and `pre-down` your IPv6 aliases.
-```
-iface eth0 inet6 static
- address 2001:db8:1:18::119
- netmask 64
- gateway 2001:db8:1:18::1
- pre-up /sbin/ifconfig eth0 inet6 add 2001:db8:1:18::1280/64 
- pre-down /sbin/ifconfig eth0 inet6 del 2001:db8:1:18::1280/64
-```
-
+[Thanks to John Mann for https://github.com/falling-sky/mtu1280d/issues/1 ]
 
 
 ## Apache configuration
