@@ -153,6 +153,10 @@ This should either give Packet Too Big messages, or simply show as unresponsive:
 ping6 -c 3 -s 1400  mtu1280.test-ipv6.example.com
 ```
 
+On Linux, a better test is one that disables fragmentation:
+```
+ping6 -M do -c 3 -s 1400  mtu1280.test-ipv6.example.com
+```
 
 
 ## Update your Mirror Site Config!
