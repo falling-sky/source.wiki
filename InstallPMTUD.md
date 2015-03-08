@@ -112,19 +112,41 @@ COMMIT
 
 ## Confirmation
 
-Confirmation requires a separate IPv6 enabled host, that can run "curl" and "tcpdump".   Linux can work; I've also used my Mac.
+Confirmation requires a separate IPv6 enabled host, that can run "curl" and "tcpdump".   Linux can work; I've also used my Mac.  
+
+
+### linux ping6
+
+The fastest way to test this is with a Linux version of ping6 that supports the "-M" option.
+
+You **need** to do this from a **different Linux host **than your mirror.  
+
+```
+% ping6 -c 3 -M dont -s 1400 mtu1280.test-ipv6.example.com
+PING mtu1280.test-ipv6.example.com(mtu1280.test-ipv6.example.com) 1400 data bytes
+From mtu1280.master.test-ipv6.com icmp_seq=1 Packet too big: mtu=1280
+From mtu1280.master.test-ipv6.com icmp_seq=2 Packet too big: mtu=1280
+From mtu1280.master.test-ipv6.com icmp_seq=3 Packet too big: mtu=1280
+
+--- mtu1280.test-ipv6.example.com ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2009ms
+```
+
+### Online validator
+
+You can use the online [[Validation]] tool to confirm all parts of your mirror operate the way they are expected to.  This includes testing for a full MTU of 1500 on your primary address; and a lower MTU of 1280 on the PMTUD test address.
 
 ### tcpdump
 
-Run this on your client host.  Adjust the IPv6 address to match your new mtu1280 IPv6 address.
+This is the most thorough way to do this.  This will allow you to actually observe what happens when large packets come in; and how TCP responds.
+
+Run this on your client host.  This must be a different host than your mirror runs on.  Adjust the IPv6 address to match your new mtu1280 IPv6 address.
 
 ```
 sudo tcpdump -i eth0 -vvv 'host 2001:db8:1:18::1280 or (ip6 and icmp6 and ip6[40] = 2)'
 ```
-### curl
 
-Run this on the same client host.  Adjust the hostname
-
+On the same client host, run this curl command.  Adjust the hostname to match your site.
 
 ```
 curl
@@ -133,30 +155,38 @@ curl
 
 You should see, the first time you run it, 
 ```
-16:32:10.360612 IP6 (hlim 64, next-header TCP (6) payload length: 1415) <client>.57439 > <mtu1280>.http: Flags [P.], cksum 0x7c97 (incorrect -> 0x978b), seq 1:1384, ack 1, win 27, options [nop,nop,TS val 456950338 ecr 479507444], length 1383
-...
-16:32:10.369367 IP6 (hlim 252, next-header ICMPv6 (58) payload length: 1240) <mtu1280> > <client>: [icmp6 sum ok] ICMP6, packet too big, mtu 1280
+ laptop:~ jfesler$ sudo tcpdump 'host 2001:db8:1:18::1280 or (ip6 and icmp6 and ip6[40] = 2)' 
+ Password:
+ tcpdump: data link type PKTAP
+ tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+ listening on pktap, link-type PKTAP (Packet Tap), capture size 65535 bytes
+ 09:03:57.697254 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [S], seq 2919600708, win 65535, options [mss 1440,nop,wscale 5,nop,nop,TS val 326886165 ecr 0,sackOK,eol], length 0
+ 09:03:57.702436 IP6 2001:db8:1:18::1280.http > 2001:db8:effd::1234.53649: Flags [S.], seq 1207337852, ack 2919600709, win 28160, options [mss 1366,sackOK,TS val 325898144 ecr 326886165,nop,wscale 7], length 0
+ 09:03:57.702469 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 0
+ 09:03:57.702534 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], seq 1:1355, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 1354
+ 09:03:57.702540 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [P.], seq 1355:1805, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 450
+ <b>09:03:57.710307 IP6 tserv1.fmt2.he.net > 2001:db8:effd::1234: ICMP6, packet too big, mtu 1280, length 1240</b>
+ 09:03:57.710433 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], seq 1:1209, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 1208
+ 09:03:57.710457 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [P.], seq 1209:1805, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 596
+ 09:03:57.714993 IP6 2001:db8:1:18::1280.http > 2001:db8:effd::1234.53649: Flags [.], ack 1209, win 239, options [nop,nop,TS val 325898147 ecr 326886170], length 0
+ 09:03:57.715904 IP6 2001:db8:1:18::1280.http > 2001:db8:effd::1234.53649: Flags [.], ack 1805, win 258, options [nop,nop,TS val 325898147 ecr 326886170], length 0
+ 09:03:57.719508 IP6 2001:db8:1:18::1280.http > 2001:db8:effd::1234.53649: Flags [.], seq 1:1355, ack 1805, win 258, options [nop,nop,TS val 325898148 ecr 326886170], length 1354
+ 09:03:57.720537 IP6 2001:db8:1:18::1280.http > 2001:db8:effd::1234.53649: Flags [P.], seq 1355:1871, ack 1805, win 258, options [nop,nop,TS val 325898148 ecr 326886170], length 516
+ 09:03:57.720605 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], ack 1871, win 4079, options [nop,nop,TS val 326886187 ecr 325898148], length 0
+ 09:03:57.721019 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [F.], seq 1805, ack 1871, win 4096, options [nop,nop,TS val 326886187 ecr 325898148], length 0
+ 09:03:57.725160 IP6 2001:db8:1:18::1280.http > 2001:db8:effd::1234.53649: Flags [F.], seq 1871, ack 1806, win 258, options [nop,nop,TS val 325898150 ecr 326886187], length 0
+ 09:03:57.725218 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], ack 1872, win 4096, options [nop,nop,TS val 326886191 ecr 325898150], length 0
+ ^C
+ 16 packets captured
+ 423 packets received by filter
+ 0 packets dropped by kernel
+ laptop:~ jfesler$ 
+
 ```
 
 The "packet too big" will be in response to the first TCP packet to that host where the payload length is more than 1280.
 
 The second time you run the curl command, you'll see no packet too big - but you'll also see no packets larger than 1280 bytes.  This is due to your client host remembering the MTU.  The length of time this is remembered varies from OS to OS.
-
-This should work:
-```
-ping6 -c 3 -s 1200  mtu1280.test-ipv6.example.com
-```
-
-This should either give Packet Too Big messages, or simply show as unresponsive:
-
-```
-ping6 -c 3 -s 1400  mtu1280.test-ipv6.example.com
-```
-
-On Linux, a better test is one that disables fragmentation:
-```
-ping6 -M do -c 3 -s 1400  mtu1280.test-ipv6.example.com
-```
 
 
 ## Update your Mirror Site Config!
