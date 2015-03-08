@@ -165,7 +165,7 @@ You should see, the first time you run it,
  09:03:57.702469 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 0
  09:03:57.702534 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], seq 1:1355, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 1354
  09:03:57.702540 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [P.], seq 1355:1805, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 450
- <b>09:03:57.710307 IP6 tserv1.fmt2.he.net > 2001:db8:effd::1234: ICMP6, packet too big, mtu 1280, length 1240</b>
+ 09:03:57.710307 IP6 2001:db8:1:18::1280 > 2001:db8:effd::1234: ICMP6, packet too big, mtu 1280, length 1240
  09:03:57.710433 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [.], seq 1:1209, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 1208
  09:03:57.710457 IP6 2001:db8:effd::1234.53649 > 2001:db8:1:18::1280.http: Flags [P.], seq 1209:1805, ack 1, win 4104, options [nop,nop,TS val 326886170 ecr 325898144], length 596
  09:03:57.714993 IP6 2001:db8:1:18::1280.http > 2001:db8:effd::1234.53649: Flags [.], ack 1209, win 239, options [nop,nop,TS val 325898147 ecr 326886170], length 0
