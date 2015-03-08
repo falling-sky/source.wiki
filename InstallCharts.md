@@ -136,13 +136,34 @@ MAILTO: email@example.com
 0 * * * * username /path/to/falling-sky-chart.pl --config /path/to/config.js
 ```
 
-# Removing IP and Cookies 
+# Adding in IP addresses 
 
-*Existing mirrors only*
+By default, we stopped recording IP addresses in October 2013.  This is due to the number of mirrors operating in jurisdictions where there are strict operating requirements when it comes to personally identifiable information.  Short of having everyone consult local legal advice, we have just simply stopped collecting the data.  We  also stopped using cookies (previously used to detect when one visitor visited more than once in 24 hours).
 
-Due to the number of mirrors operating in the European Union; and the number of those mirrors that may not have disabled statistics, we are adjusting how we do stats.  We feel they are slightly less accurate (same user, multiple tests = multiple hits in the graph).  However, trying to managing A29 requirements globally with reference to the physical location of a server, is .. not worth it.
+This .. has had an impact on research capabilities.
 
-For existing mirrors, you can (once you are current with falling-sky-content), can go in to your database and alter it, removing all potential PII.
+If you happen to be in a jurisdiction that has no problem storing IP addresses for later data mining, you can enable passing IPv4/IPv6 address information into the database.  This will change the IP from "a29" to the actual address that we saw from the client.  Update your `/site/config.js` with a new `site_ip` option accordingly:
+
+```JavaScript
+MirrorConfig =
+{
+...
+   "options": {
+    "show_stats": "/stats.html",
+    "survey": "/survey.php",
+    "site_ip": 1,
+    "comment": "/comment.php",
+    "ip": "/ip/",
+  },
+...
+
+```
+
+
+# Removing IP addresses
+
+If you have an older mirror, and you want to remove IP address data from the database (without resetting the stats), do the following to remove all potential PII.
+
 
 ```
  mysql -h databasehost -u databaseuser -p  databasename
@@ -162,4 +183,3 @@ If you upgrade your "extras" directory, you can run
 ```
 
 ... which will do the same SQL statements documented above.
-
