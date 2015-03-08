@@ -7,8 +7,8 @@
    * [[InstallApacheVirtualHost]]
    * [[InstallProjectConfigFile]]
    * [[InstallCharts]]
+   * [[InstallPMTUD]] **(NEW)**
    * [[Validation]]
-   * [[InstallPMTUD]] (NEW)
    * [[BecomeAnOfficialMirror]]
  * Developers
    * [[Developer-Notes]]
