@@ -160,7 +160,7 @@ MirrorConfig =
 ```
 
 
-# Removing IP addresses
+## Removing IP addresses
 
 If you have an older mirror, and you want to remove IP address data from the database (without resetting the stats), do the following to remove all potential PII.
 
