@@ -23,7 +23,7 @@
 # Prep work
 
 
-## Identify web server to sue
+## Identify web server to use
 
 It is possible to deploy this to your main web server.  However, you should not do this if your web server is also your DNS server.  In particular we must have a distinct IP address for the "v6 only" DNS server; and this is much more complicated if your environment tries to do everything on a single box.
 
