@@ -7,6 +7,9 @@
 
 A new feature (Feb 2015) of falling-sky is to do a more aggressive "large packet" test.  A new daemon (coupled with linux ip6tables rules) can create an artificial "Packet Too Big" message, to aggressive test any client who has anything larger than the minimum MTU size of 1280.
 
+**This works on Linux, up to Ubuntu 14 and CentOS 7.  Later versions of those operating systems fail.**   Tracking issue:  Tracking issue: https://github.com/falling-sky/mtu1280d/issues/4
+
+
 To do this test, we need additional work to a base install of falling-sky:
 
    * Additional IPv6 address allocated (as "deprecated", `preferred_lft 0`)
