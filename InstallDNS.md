@@ -111,64 +111,61 @@ this example, but please modify it for your DNS servers NS records, A
 records, and AAAA records.  If you do not understand this, then please find
 someone who does - do not just blindly use the example directly as-is.
 
-## Main zone
+## Zone Files
 
-This goes on your main DNS server(s).
+*We have a zone file generator* at http://falling-sky.github.io/fsky-dns/ .  This can generate the zone data for you to copy/paste.  This is highly recommend.
 
+### Example zone files
+
+In case the zone file generator is offline, these are example zones.  Be sure to search/replace as appropriate.
+
+### Main zone
 
 ```
-; Zone example: test-ipv6.com
-$TTL     360
-@        IN SOA ns1.gigo.com. root.ns1.gigo.com. (
-         2011010101 ; Serial
-         86400        ; refresh (  24 hours)
-         7200         ; retry   (   2 hours)
-         3600000      ; expire  (1000 hours)
-         172800 )     ; minimum (   2 days)
+;################################################################
+;# ZONE: test-ipv6.example.org. 
+;# Put this on your real name servers.  Fix the SOA and NS
+;# to reflect your environment.
+;################################################################
 
-          NS    ns1.gigo.com.
-          NS    ns2.gigo.com.
-          MX 10 goat.gigo.com.
-          MX 20 mx2.gigo.com.
+$TTL 300
+@	IN SOA ns1.example.org. hostmaster.example.org. (
+  20160304 ; Serial
+  86400 ; Refresh
+  7200  ; Retry
+  604800 ; Expire
+  172800) ; Minimum
 
-; Main web site is IPv4 only at this time.
-          A     192.0.2.1
-www       CNAME @
+; Main web site is intentionally IPv4 only, per the FAQ.
+		A	192.0.2.1
+www		A	192.0.2.1
 
-; Specific records for the falling-sky tests
-aaaa      AAAA  2001:db8::2    ; IPv6 only test
-a         A     192.0.2.1     ; IPv4 only test
-ds        A     192.0.2.1     ; Dual stack test
-ds        AAAA  2001:db8::2    ; Dual stack test
-mtu1280   AAAA  2001:db8::1280 ; PMTUD test 
+; Specific records for tests
+ipv4		A	192.0.2.1
+ipv6		AAAA	2001:db8::1
+mtu1280		AAAA	2001:db8::1280
+ds		A	192.0.2.1
+ds		AAAA	2001:db8::1
 
-; One of the tests is specifically for reaching an IPv6-only DNS authoritative server
-v6ns      NS    v6ns1               ; Pointer to alternate DNS server for IPv6 only
-v6ns1     AAAA  2001:db8::2 ; AAAA record for alternate DNS server for IPv6 only
+; DNS recursive resolver testing;
+; Delegated to the VM running test-ipv6.example.org; IPv6-only
+v6ns		ns	v6ns1
+v6ns1		AAAA	2001:db8::1
 
-; If you enable buggydns1_check
-; see the checks-buggydns1.txt document to see what to use.
-; This should NOT be enabled if your IPv4 address is in 32.0.0.0-63.255.255.255
-buggydns1 AAAA  c000:0201:c000:0201:c000:0201:c000:0201
+; buggydns detects CPE devices that misinterpret AAAA 
+; requests for A; the buggy CPE will return either the
+; first or last 32 bits.
+; Do not use where IPv4 is between 32.0.0.0 and 63.255.255.255.
+buggydns1	AAAA	c000:0201:c000:0201:c000:0201:c000:0201
 
-
-; Convenience names - for IPv4-only
-www4      CNAME a       
-ipv4      CNAME a
-v4        CNAME a
-
-; Convenience names - for IPv6-only
-www6      CNAME aaaa
-ipv6      CNAME aaaa     
-v6        CNAME aaaa
-
-; A beta site can be handy for doing changes without hurting production
-beta      CNAME ds      
-
-
-; Unrelated to falling-sky: mailing list archives for test-ipv6.com hosted lists.
-archives  CNAME ds                  ; Mailing list archives go here - not related to falling-sky
-```
+; Convenience names not used in the tests;
+; but perhaps friendly for humans
+a		A	192.0.2.1
+aaaa		AAAA	2001:db8::1
+www4		A	192.0.2.1
+www6		AAAA	2001:db8::1
+v4		A	192.0.2.1
+v6		AAAA	2001:db8::1```
 
 ### The buggydns1 check
 
@@ -194,37 +191,6 @@ We repeat the IPV4 address (as hex) 4 times total, so that no matter which varia
 
 More background on this is at http://code.google.com/p/falling-sky/issues/detail?id=21
 
-
-
-## IPv6-only zone file
-
-This should be placed on your IPv6-only DNS server, separate from your main DNS servers.
-
-Example zone file data for "v6ns.test-ipv6.com" follows
-
-```
-; Zone example: v6ns.test-ipv6.com
-$TTL     360
-@        IN SOA ns1.gigo.com. root.ns1.gigo.com. (
-         2011010101 ; Serial
-         86400        ; refresh (  24 hours)
-         7200         ; retry   (   2 hours)
-         3600000      ; expire  (1000 hours)
-         172800 )     ; minimum (   2 days)
-
-          NS    v6ns1.test-ipv6.com.   // IPv6 only NS records. 
-          MX 10 goat.gigo.com.
-          MX 20 mx2.gigo.com.
-aaaa      AAAA  2001:db8::2              
-ds        AAAA  2001:db8::2              
-ds        A     192.0.2.1
-a         A     192.0.2.1
-v6      AAAA  2001:db8::2              
-ipv6        AAAA  2001:db8::2              
-v4        A     192.0.2.1
-ipv4        A     192.0.2.1
-```
-
 ## IPv6-only NS record
 
 
@@ -233,20 +199,63 @@ You should also make sure your name servers are authoritive.
 This goes on your IPv6-only DNS server.
 
 ```
-; Zone example: v6ns1.test-ipv6.com
-$TTL     360
-@        IN SOA ns1.gigo.com. root.ns1.gigo.com. (
-         2011010101 ; Serial
-         86400        ; refresh (  24 hours)
-         7200         ; retry   (   2 hours)
-         3600000      ; expire  (1000 hours)
-         172800 )     ; minimum (   2 days)
+;################################################################
+;# ZONE: v6ns1.test-ipv6.example.org.
+;# Put this on the VM operating your test-ipv6.com mirror.
+;# Do NOT put this on your main DNS server.
+;################################################################
 
-          NS    v6ns1.test-ipv6.com.   // IPv6 only NS records. 
-          MX 10 goat.gigo.com.
-          MX 20 mx2.gigo.com.
-          AAAA  2001:db::2  
+$TTL 300
+@	IN SOA v6ns1.test-ipv6.example.org. hostmaster.example.org. (
+  20160304 ; Serial
+  86400 ; Refresh
+  7200  ; Retry
+  604800 ; Expire
+  172800) ; Minimum
+
+		NS	v6ns1.test-ipv6.example.org.
+		AAAA	2001:db8::1
+
 ```
+
+## IPv6-only zone file
+
+This should be placed on your IPv6-only DNS server, separate from your main DNS servers.
+
+Example zone file data for "v6ns.test-ipv6.com" follows
+
+```
+;################################################################
+;# ZONE: v6ns.test-ipv6.example.org. 
+;# Put this on the VM operating your test-ipv6.com mirror.
+;# Do NOT put this on your main DNS server.
+;################################################################
+
+$TTL 300
+@	IN SOA v6ns1.test-ipv6.example.org. hostmaster.example.org. (
+  20160304 ; Serial
+  86400 ; Refresh
+  7200  ; Retry
+  604800 ; Expire
+  172800) ; Minimum
+
+		NS	v6ns1.test-ipv6.example.org.
+
+; Specific records for tests
+ipv4		A	192.0.2.1
+ipv6		AAAA	2001:db8::1
+ds		A	192.0.2.1
+ds		AAAA	2001:db8::1
+a		A	192.0.2.1
+aaaa		AAAA	2001:db8::1
+www4		A	192.0.2.1
+www6		AAAA	2001:db8::1
+v4		A	192.0.2.1
+v6		AAAA	2001:db8::1
+
+```
+
+
 
 # Validation
 
