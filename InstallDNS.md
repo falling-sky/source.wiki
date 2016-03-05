@@ -165,7 +165,8 @@ aaaa		AAAA	2001:db8::1
 www4		A	192.0.2.1
 www6		AAAA	2001:db8::1
 v4		A	192.0.2.1
-v6		AAAA	2001:db8::1```
+v6		AAAA	2001:db8::1
+```
 
 ### The buggydns1 check
 
@@ -224,7 +225,7 @@ This should be placed on your IPv6-only DNS server, separate from your main DNS 
 
 Example zone file data for "v6ns.test-ipv6.com" follows
 
-```
+```bind
 ;################################################################
 ;# ZONE: v6ns.test-ipv6.example.org. 
 ;# Put this on the VM operating your test-ipv6.com mirror.
