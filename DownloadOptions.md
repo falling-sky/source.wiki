@@ -1,13 +1,12 @@
 # Introduction
 
-If you wish to run your own mirror of test-ipv6.com, that's great!   We
-offer a couple of solutions to fetch the distribution files.
+If you wish to run your own mirror of test-ipv6.com, that's great!  
+Our files are published using anonymous rsync-over-ssh.  Anonymous means you don't need an account. 
 
-Generally speaking we _strongly_ recommend the **anonymous rsync over ssh** method.  Examples on these wiki pages will prefer rsync.
+Tarballs are no longer published. If there is a demand, I'll revisit this.  Looking at the access logs, there appears to be little need for these; and they are currently a burden to maintain.
 
-Tarballs are published for those that have a strong preference to them.
+Developers planning on making changes (or forking the code) are welcome to clone and build from github.  Pull requests are welcome.
 
-Developers planning on making changes (or forking the code) are welcome to clone and build from github. 
 
 
 ## About the Distributions
@@ -63,19 +62,6 @@ represents a personal crontab; adjust if you're putting it into /etc/crontab .
 ```
 
 
-# files.test-ipv6.com Downloads 
-
-Files will be posted to http://files.test-ipv6.com/ .   
-
-The latest versions will be posted in http://files.test-ipv6.com/latest/ if
-you wish to perform any kind of automation.
-
-Alternately, you can easily find the most recent versioned and published files at:
-
-* http://files.test-ipv6.com/content/stable/
-* http://files.test-ipv6.com/mod_ip/stable/
-* http://files.test-ipv6.com/mtu1280d/stable/
-* http://files.test-ipv6.com/extras/stable/
 
 # GitHub
 
@@ -83,6 +69,5 @@ Alternately, you can track the source via github.  This method will require
 building the final files.  This assumes you have developer skills; not much
 handholding.  This is actually a PITA; only bother if you plan on
 contributing changes.  You can find the repository urls at https://github.com/falling-sky .
-
 
 
