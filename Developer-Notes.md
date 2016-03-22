@@ -1,5 +1,19 @@
 This page is specifically for people who wish to make code changes, build the files after making their changes, and to potentially share their changes back with the project.
 
+
+# TODO Update for new build process
+
+Perl is no longer required for building.
+Go, however, is.  Getting Go installed and the `fsbuilder` tool built is much simpler (and faster) than all the Perl dependencies.  We've also stopped depending on tidy, uglify, etc - the savings to the average user is just not worth it.  As such the build process now runs in seconds.
+
+TODO jfesler is to update these instructions, hopefully by 2016-03-26.
+
+
+
+---
+
+
+
 ## Required Software
 
 In addition to the installation requirements.. you'll additionally need:
