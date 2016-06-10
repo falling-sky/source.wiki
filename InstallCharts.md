@@ -3,10 +3,10 @@ Setting up the charts is probably the least automated part of setting up the mir
 
 # Prerequisites 
 
- * ~~`librrdtool` with developer headers~~
  * `perl` . I've tested 5.10 myself;  nothing is fancy here though.
  * perl modules: `JSON`, `DBI`, `DBD::mysql`, `Socket6`
  * patience, and perhaps a willingness to improve these docs for others
+ * ~~`librrdtool` with developer headers~~  RRD is no longer used, period.
 
 
 # Downloading the extras package 
