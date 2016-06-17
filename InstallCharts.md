@@ -166,23 +166,6 @@ By default, we stopped recording IP addresses in October 2013.  This is due to t
 
 This .. has had an impact on research capabilities.
 
-If you happen to be in a jurisdiction that has no problem storing IP addresses for later data mining, you can enable passing IPv4/IPv6 address information into the database.  This will change the IP from "a29" to the actual address that we saw from the client.  Update your `/site/config.js` with a new `site_ip` option accordingly:
-
-```JavaScript
-MirrorConfig =
-{
-...
-   "options": {
-    "show_stats": "/stats.html",
-    "survey": "/survey.php",
-    "site_ip": 1,
-    "comment": "/comment.php",
-    "ip": "/ip/",
-  },
-...
-
-```
-
 
 ## Removing IP addresses
 
