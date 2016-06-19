@@ -128,7 +128,7 @@ Visit your site.  Make sure the survey runs.  You'll know by the message *"(Upda
  ./falling-sky-dyngraphs-csv.pl --config /path/to/site/config.js
 ```
 
-This should produce `/path/to/site/graphdata.csv` and `/path/to/site/graphdata.csv`
+This should produce `/path/to/site/graphdata.csv` and `/path/to/site/graphdata_100.csv`
 
 
 ### Cron
