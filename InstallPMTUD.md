@@ -1,14 +1,11 @@
 # mtu1280d
 ## Forcing clients to validate connections through "tunneled" connections and verifying PMTUD works
 
-
-**These instructions are considered beta.  Please share improvements back for others!**  You can either send comments to jfesler@gigo.com; or if significant edits are suggested, open an account on github.com and let me know your ID.  I'll grant you write access to edit directly.  Thanks!
-
+**Note** that this is a required feature for all official mirrors.
 
 A new feature (Feb 2015) of falling-sky is to do a more aggressive "large packet" test.  A new daemon (coupled with linux ip6tables rules) can create an artificial "Packet Too Big" message, to aggressive test any client who has anything larger than the minimum MTU size of 1280.
 
-**This works on Linux, up to Ubuntu 14 and CentOS 7.  Later versions of those operating systems fail.**   Tracking issue:  Tracking issue: https://github.com/falling-sky/mtu1280d/issues/4
-
+**This works on Linux, tested on Ubuntu 12 through 16, Centos 5 through 7. Later versions are expected to work as well, subject to crazy changes like "let's move everything to systemd" (I'm very much afraid of whatever comes next!).
 
 To do this test, we need additional work to a base install of falling-sky:
 
@@ -134,6 +131,22 @@ From mtu1280.master.test-ipv6.com icmp_seq=3 Packet too big: mtu=1280
 --- mtu1280.test-ipv6.example.com ping statistics ---
 3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2009ms
 ```
+
+### MacOS ping6 
+
+Tested on OS X 10.11 - El Capitan.  Must use `-v` to see the Packet Too Big messages.  Must use -m to avoid fragmenting.  Must use sudo.
+
+```
+Jasons-MacBook:home jfesler$ sudo ping6 -s 1400 -v  -m mtu1280.test-ipv6.com
+PING6(1448=40+8+1400 bytes) 2601:647:4900:78ae:25c9:d601:c352:a669 --> 2001:470:1:18::1281
+new path MTU (1280) is notified
+1240 bytes from 2001:470:1:18::1281: Packet too big mtu = 1280
+Vr TC  Flow Plen Nxt Hlim
+ 6 00 af090 0580  3a   36
+2601:647:4900:78ae:25c9:d601:c352:a669->2001:470:1:18::1281
+ICMP6: type = 128, code = 0
+```
+
 
 ### Online validator
 
