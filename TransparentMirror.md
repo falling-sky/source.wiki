@@ -4,13 +4,16 @@ This will enable users in your area to have the most reliable information possib
 
 To do this, you set up your mirror as usual; only add a couple extra lines to your configuration, and then coordinate with me on what traffic you're willing to serve.  I use the IP-to-geo-location data from MaxMind to identity DNS servers, and send clients to the best matching mirror possible.
 
-What I require:
- - Page remains unbranded, no banners/logos.  Not mine, not yours.  
- - Stats when people visit "test-ipv6.com" or leave comments, go to my site.
-What I offer:
- - Thanks to your company name and link at the bottom of the page for providing the mirror.  For an example of what this looks like, visit http://comcast.test-ipv6.com. 
+What I require when people visit 'test-ipv6.com' hosted by you:
 
-While the fame and riches are elusive, this can still give you a way to provide to your region a valuable public service.
+ * Page remains unbranded, no banners/logos.  Not mine, not yours. 
+ * Stats and comments go to my site.
+
+What I offer:
+
+ *  Thanks to your company name and link at the bottom of the page for providing the mirror.  For an example of what this looks like, visit http://comcast.test-ipv6.com. 
+
+While the **riches** and **fame** are elusive, this can still give you a way to provide to your region a **valuable public service.**
 
 
 
