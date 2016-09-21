@@ -10,6 +10,7 @@
    * [[InstallPMTUD]] **(NEW)**
    * [[Validation]]
    * [[BecomeAnOfficialMirror]]
+   * [[TransparentMirror]]
  * Developers
    * [[Developer-Notes]]
  * Community
