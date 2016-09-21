@@ -1,15 +1,13 @@
-I am looking for volunteers to take "test-ipv6.com" traffic on my behalf; in particular for users from their country (and, perhaps, neighboring countries).  Or, if you're a large ISP, at least sending users from your ASN to your mirror.
-
-This will enable users in your area to have the most reliable information possible. 
+I am looking for volunteers to take "test-ipv6.com" traffic on my behalf; in particular for users from their country (and, perhaps, neighboring countries).  Or, if you're a large ISP, at least sending users from your ASN to your mirror.  I ask, because the test-ipv6.com test is entirely based on how quick a user can fetch specific urls; and the locations of some of the users make the test less reliable.  I'd like your users and your neighbors to have the most reliable information possible.
 
 To do this, you set up your mirror as usual; only add a couple extra lines to your configuration, and then coordinate with me on what traffic you're willing to serve.  I use the IP-to-geo-location data from MaxMind to identity DNS servers, and send clients to the best matching mirror possible.
 
-What I require when people visit 'test-ipv6.com' hosted by you:
+**What I require when people visit 'test-ipv6.com' hosted by you:**
 
  * Page remains unbranded, no banners/logos.  Not mine, not yours. 
  * Stats and comments go to my site.
 
-What I offer:
+**What I offer:**
 
  *  Thanks to your company name and link at the bottom of the page for providing the mirror.  For an example of what this looks like, visit http://comcast.test-ipv6.com. 
 
@@ -43,6 +41,26 @@ Reach out to me - jfesler@test-ipv6.com - about becoming a transparent mirror.  
 For ISPs: if you want to restrict to a list of ASNs, I can work with that.
 
 For non-ISPs: If you want to restrict to a single country, or permit nearby countries, I can respect that.  For country decisions, permitting your country is simple. Neighboring countries will depend on how they connect to the Internet; and in particular, how well your two countries connect to each other.  In some cases, it may be better to *only* serve your single country (parts of Asia, South America, Africa).
+
+Countries I'm *especially* interested in:
+
+ * AU
+ * CN (this one is tough! but would be quite valuable to residents inside China)
+ * DE (+western europe)
+ * GB (perhaps +IE)
+ * HK
+ * HK (+CN, if well connected via the major telecoms into the mainland)
+ * JP
+ * NL (+western europe)
+ * RU 
+ * SG
+
+
+
+
+
+
+
 
 
 
