@@ -13,7 +13,15 @@ To do this, you set up your mirror as usual; only add a couple extra lines to yo
 
 While the **riches** and **fame** are elusive, this can still give you a way to provide to your region a **valuable public service.**
 
+## Example sites
 
+ * US Comcast users (asn=7922) visiting 'test-ip6.com' are transparently redirected to http://comcast.test-ipv6.com
+ * Brazilian users (geo=BR) visiting 'test-ip6.com' are transparently redirected to http://arauc.test-ipv6.com 
+
+
+## What do I Do?
+
+Thanks for asking!
 
 ### First step - Apache
 
@@ -54,7 +62,6 @@ Countries I'm *especially* interested in:
  * NL (+western europe)
  * RU 
  * SG
-
 
 
 
