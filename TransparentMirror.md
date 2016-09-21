@@ -63,12 +63,11 @@ Countries I'm *especially* interested in:
  * RU 
  * SG
 
+### User Traffic
 
+This is from the week of Sep 15, 2016.  
 
-
-
-
-
+[[images/map.png]]
 
 
 
