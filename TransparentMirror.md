@@ -1,0 +1,47 @@
+I am looking for volunteers to take "test-ipv6.com" traffic on my behalf; in particular for users from their country (and, perhaps, neighboring countries).  Or, if you're a large ISP, at least sending users from your ASN to your mirror.
+
+This will enable users in your area to have the most reliable information possible. 
+
+To do this, you set up your mirror as usual; only add a couple extra lines to your configuration, and then coordinate with me on what traffic you're willing to serve.  I use the IP-to-geo-location data from MaxMind to identity DNS servers, and send clients to the best matching mirror possible.
+
+What I require:
+ - Page remains unbranded, no banners/logos.  Not mine, not yours.  
+ - Stats when people visit "test-ipv6.com" or leave comments, go to my site.
+What I offer:
+ - Thanks to your company name and link at the bottom of the page for providing the mirror.  For an example of what this looks like, visit http://comcast.test-ipv6.com. 
+
+While the fame and riches are elusive, this can still give you a way to provide to your region a valuable public service.
+
+
+
+### First step - Apache
+
+In your Apache VirtualHost configuration, add these lines:
+```
+ServerAlias test-ipv6.com
+ServerAlias *.test-ipv6.com
+```
+
+Restart your Apache web server; and make sure everything still works.
+
+### Second step - /site/config.js
+
+Make sure that you `/site/config.js` has `operator` and `link` defined.  I'll review this with you to make sure that it appears in a sane fashion.
+
+### Third step - Run the validator
+
+Visit http://validator.test-ipv6.com (or http://port8000.validator.test-ipv6.com:8000 if you're stuck on IPv4).  Run the validator test against your site.  Be sure the "transparent" option is selected; that will test your site while using the test-ipv6.com name (but your IP addresses and general configuration).
+
+
+### Final step
+
+Reach out to me - jfesler@test-ipv6.com - about becoming a transparent mirror.  Share with me your mirror's current name; and what traffic you're willing to accept.  If you're unsure about doing this, reach out anyways and ask me to look at the last few days of web lots - I can estimate what extra traffic you'll see.  I can assure you it won't be high.
+
+For ISPs: if you want to restrict to a list of ASNs, I can work with that.
+
+For non-ISPs: If you want to restrict to a single country, or permit nearby countries, I can respect that.  For country decisions, permitting your country is simple. Neighboring countries will depend on how they connect to the Internet; and in particular, how well your two countries connect to each other.  In some cases, it may be better to *only* serve your single country (parts of Asia, South America, Africa).
+
+
+
+
+
