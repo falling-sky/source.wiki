@@ -66,7 +66,8 @@ For non-ISPs: If you want to restrict to a single country, or permit nearby coun
 
 Countries I'm *especially* interested in:
 
- * AU
+ * ~~AU~~ - Done~ 
+ * ~~BR~~ - Done!
  * CN (this one is tough! but would be quite valuable to residents inside China)
  * DE (+western europe)
  * GB (perhaps +IE)
@@ -79,7 +80,7 @@ Countries I'm *especially* interested in:
 
 ### User Traffic
 
-This is from the week of Sep 15, 2016.  
+This is from the week of Sep 15, 2016.  Darker colors = more visitors.   
 
 [[images/map2.png]]
 
