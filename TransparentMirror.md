@@ -27,19 +27,23 @@ Thanks for asking!
 
 In your Apache VirtualHost configuration, add these lines:
 ```
-        # By request for jfesler@test-ipv6.com
+	# By request for jfesler@test-ipv6.com
 	ServerAlias test-ipv6.com
 	ServerAlias *.test-ipv6.com
 	ServerAlias testipv6.com
 	ServerAlias *.testipv6.com
-	ServerAlias testipv4.com
-	ServerAlias *.testipv4.com
 	ServerAlias test-ipv4.com
 	ServerAlias *.test-ipv4.com
+	ServerAlias testipv4.com
+	ServerAlias *.testipv4.com
 	ServerAlias test-ds.com
 	ServerAlias *.test-ds.com
 	ServerAlias testds.com
 	ServerAlias *.testds.com
+	ServerAlias test-v6.com
+	ServerAlias *.test-v6.com
+	ServerAlias testv6.com
+	ServerAlias *.testv6.com
 ```
 
 Restart your Apache web server; and make sure everything still works.
@@ -79,6 +83,5 @@ Countries I'm *especially* interested in:
 This is from the week of Sep 15, 2016.  
 
 [[images/map2.png]]
-
 
 
