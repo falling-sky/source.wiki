@@ -50,12 +50,11 @@ Restart your Apache web server; and make sure everything still works.
 
 ### Second step - /site/config.js
 
-Make sure that you `/site/config.js` has `operator` and `link` defined.  I'll review this with you to make sure that it appears in a sane fashion.
+Make sure that you `/site/config.js` has `operator` and `link` defined.  I'll review this with you to make sure that it appears in a sane fashion.  I want you to get credit for contributing :-).  When called as `test-ivp6.com`, *only* `operator` and `link` will be honored.
 
 ### Third step - Run the validator
 
-Visit http://validator.test-ipv6.com (or http://port8000.validator.test-ipv6.com:8000 if you're stuck on IPv4).  Run the validator test against your site.  Be sure the "transparent" option is selected; that will test your site while using the test-ipv6.com name (but your IP addresses and general configuration).
-
+Visit http://validator.test-ipv6.com (or http://port8000.validator.test-ipv6.com:8000 if you're stuck on IPv4).  Run the validator test against your site.  Be sure the "transparent" option (checkbox, next to the submit button) is selected; that will test your site while using the test-ipv6.com name.  
 
 ### Final step
 
