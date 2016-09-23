@@ -66,8 +66,7 @@ For non-ISPs: If you want to restrict to a single country, or permit nearby coun
 
 Countries I'm *especially* interested in:
 
- * ~~AU~~ - Done! test-ipv6.com.au 
- * ~~BR~~ - Done! test-ipv6.arauc.au
+
  * CN (this one is tough! but would be quite valuable to residents inside China)
  * DE (+western europe)
  * GB (perhaps +IE)
@@ -78,10 +77,16 @@ Countries I'm *especially* interested in:
  * RU 
  * SG
 
+Now live:
+
+ * AU - Done! test-ipv6.com.au 
+ * BR - Done! test-ipv6.arauc.au
+ * RO - Done! test-ipv6.roedu.net
+ * US Comcast for Comcast customers
+
 ### User Traffic
 
 This is from the week of Sep 15, 2016.  Darker colors = more visitors.   
 
 [[images/map2.png]]
-
 
