@@ -79,7 +79,7 @@ Countries I'm *especially* interested in:
 
 Now live:
 
- * AU - Done! test-ipv6.com.au 
+ * AU - Done! test-ipv6.com.au, test-ipv6.monash.edu
  * BR - Done! test-ipv6.arauc.au
  * RO - Done! test-ipv6.roedu.net
  * US Comcast for Comcast customers
