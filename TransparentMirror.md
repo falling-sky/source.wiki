@@ -79,10 +79,11 @@ Countries I'm *especially* interested in:
 
 Now live:
 
- * AU - Done! test-ipv6.com.au, test-ipv6.monash.edu
- * BR - Done! test-ipv6.arauc.au
- * RO - Done! test-ipv6.roedu.net
- * US Comcast for Comcast customers
+ * AU - test-ipv6.com.au, test-ipv6.monash.edu (Also serving NZ)
+ * BR - test-ipv6.arauc.au
+ * CH - test-ipv6.alpinedc.ch
+ * RO - test-ipv6.roedu.net
+ * US - test-ipv6.comcast.net (limited to Comcast for Comcast customers)
 
 ### User Traffic
 
