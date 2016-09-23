@@ -66,8 +66,8 @@ For non-ISPs: If you want to restrict to a single country, or permit nearby coun
 
 Countries I'm *especially* interested in:
 
- * ~~AU~~ - Done~ 
- * ~~BR~~ - Done!
+ * ~~AU~~ - Done! test-ipv6.com.au 
+ * ~~BR~~ - Done! test-ipv6.arauc.au
  * CN (this one is tough! but would be quite valuable to residents inside China)
  * DE (+western europe)
  * GB (perhaps +IE)
