@@ -91,42 +91,6 @@ You can view the example-long.conf online here:
 
 
 
-
-
-## "Transparent" Proxy
-
-**Most sites will not use this.**
-
-If, after discussing with Jason Fesler, you decide to help with offering a "transparent" test-ipv6.com mirror, you'll need an additional VirtualHost:
-
-```ApacheConf
-<VirtualHost *:80>
-ServerName test-ipv6.com
-ServerAlias *.test-ipv6.com
-ServerAlias testipv6.com
-ServerAlias *.testipv6.com
-ServerAlias test-v6.com
-ServerAlias *.test-v6.com
-ServerAlias testv6.com
-ServerAlias *.testv6.com
-DocumentRoot /usr/local/www/data/virt/test-ipv6.example.com
-<Directory /usr/local/www/data/virt/test-ipv6.example.com>
-AllowOverride All
-</Directory>
-
-# Check with jfesler on what the "transparent" directory name will be for this physical mirror
-# This will allow serving the "test-ipv6.com" /site/ config instead of the normal company mirror config
-Alias /site/ /usr/local/www/data/virt/test-ipv6.example.com/transparent/company-mirror1/
-
-
-</VirtualHost>
-
-```
-
-
-
-
-
 ## Testing 
 
 If you have installed `mod_ip`, you can test the virtual host by trying to
