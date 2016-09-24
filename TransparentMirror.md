@@ -69,19 +69,20 @@ Countries I'm *especially* interested in:
 
  * CN (this one is tough! but would be quite valuable to residents inside China)
  * DE (+western europe)
- * GB (perhaps +IE)
- * HK
- * HK (+CN, if well connected via the major telecoms into the mainland)
  * JP
  * NL (+western europe)
- * RU 
- * SG
+ * RU
+
+In progress: 
+ * SG, NL (vr.org)
 
 Now live:
 
  * AU - test-ipv6.com.au, test-ipv6.monash.edu (Also serving NZ)
  * BR - test-ipv6.arauc.au
  * CH - test-ipv6.alpinedc.ch
+ * GB - test-ipv6.noroutetohost.net
+ * HK - test-ipv6.hkg.vr.org
  * RO - test-ipv6.roedu.net
  * US - test-ipv6.comcast.net (limited to Comcast for Comcast customers)
 
@@ -90,4 +91,3 @@ Now live:
 This is from the week of Sep 15, 2016.  Darker colors = more visitors.   
 
 [[images/map2.png]]
-
