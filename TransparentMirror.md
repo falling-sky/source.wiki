@@ -69,7 +69,6 @@ Countries I'm *especially* interested in:
 
  * CN (this one is tough! but would be quite valuable to residents inside China)
  * DE (+western europe)
- * JP
  * NL (+western europe)
  * RU
 
