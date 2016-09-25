@@ -74,7 +74,8 @@ Countries I'm *especially* interested in:
  * RU
 
 In progress: 
- * SG, NL (vr.org)
+ * SG (vr.org) Will also serve:  TW, IN, ID, TH, BT; asn9534
+ * NL (vr.org)
 
 Now live:
 
@@ -82,7 +83,8 @@ Now live:
  * BR - test-ipv6.arauc.au
  * CH - test-ipv6.alpinedc.ch
  * GB - test-ipv6.noroutetohost.net
- * HK - test-ipv6.hkg.vr.org
+ * HK - test-ipv6.hkg.vr.org  (Also serving: asn1659, asn4788, asn17564, asn45629)
+ * JP - test-ipv6.jp
  * RO - test-ipv6.roedu.net
  * US - test-ipv6.comcast.net (limited to Comcast for Comcast customers)
 
