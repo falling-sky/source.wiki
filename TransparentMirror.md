@@ -68,13 +68,10 @@ Countries I'm *especially* interested in:
 
 
  * CN (this one is tough! but would be quite valuable to residents inside China)
- * DE (+western europe)
- * NL (+western europe)
- * RU
+ * KR (Currently served via US)
+ * DE (Heavy enough traffic, would like to split load from rest of Europe)
+ * RU (Currently served via Amsterdam)
 
-In progress: 
- * SG (vr.org) Will also serve:  TW, IN, ID, TH, BT; asn9534
- * NL (vr.org)
 
 Now live:
 
@@ -82,9 +79,12 @@ Now live:
  * BR - test-ipv6.arauc.au
  * CH - test-ipv6.alpinedc.ch
  * GB - test-ipv6.noroutetohost.net
- * HK - test-ipv6.hkg.vr.org  (Also serving: asn1659, asn4788, asn17564, asn45629)
+ * HK - test-ipv6.hkg.vr.org  (Serving many parts of Asia)
+ * HR - test-ipv6.carnet.hr
  * JP - test-ipv6.jp
+ * NL - test-ipv6.ams.vr.org  (Serving many parts of Europe, Africa)
  * RO - test-ipv6.roedu.net
+ * SG - test-ipv6.sin.vr.org  (Serving many parts of Asia)
  * US - test-ipv6.comcast.net (limited to Comcast for Comcast customers)
 
 ### User Traffic
