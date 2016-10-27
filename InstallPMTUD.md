@@ -205,19 +205,6 @@ The "packet too big" will be in response to the first TCP packet to that host wh
 The second time you run the curl command, you'll see no packet too big - but you'll also see no packets larger than 1280 bytes.  This is due to your client host remembering the MTU.  The length of time this is remembered varies from OS to OS.
 
 
-## Update your Mirror Site Config!
-
-In your /site/config.js of your web directory, find the "options" section, and add a new "v6mtu" option.  The value of this option is your new hostname.  Make sure that all options end in a comma; except the last option.
-
-```
-...
-  "options": {
-    ...
-    "ip": "/ip/",
-    "v6mtu": "mtu1280.test-ipv6.com"
-  },
-...
-```
 
 ## Final Browser Test
 
@@ -226,9 +213,3 @@ In your /site/config.js of your web directory, find the "options" section, and a
  * Go to "Tests Run"
  * Go to "Technical Info"
  * Verify that "Test IPv6 large packet" shows "mtu1280.test-ipv6.domain.com" and success
-
-## Final Request
-
-Please let jfesler@test-ipv6.com know that you've installed this additional feature.  Jason will intentionally use a broken PMTUD host to verify that a large request fails.  It will also allow tracking of how many sites are now running the new feature.
-
-The intent is that when enough mirrors install this, to (politely) compel remaining mirror operators to do the same, or be removed from the official mirrors list.  This is to provide a uniform test and scoring system for all sites globally.  (The fact that the master site has had this feature for 3 months, and mirrors NOT.. has been confusing to end users!)
