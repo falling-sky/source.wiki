@@ -6,11 +6,11 @@
    * [[InstallContent]]
    * [[InstallApacheVirtualHost]]
    * [[InstallProjectConfigFile]]
-   * [[InstallCharts]]
-   * [[InstallPMTUD]] **(NEW)**
+   * [[InstallCharts]] (Optional)
+   * [[InstallPMTUD]]
    * [[Validation]]
-   * [[BecomeAnOfficialMirror]]
-   * [[TransparentMirror]]
+   * [[BecomeAnOfficialMirror]] (Recommended)
+   * [[TransparentMirror]] (Appreciated!)
  * Developers
    * [[Developer-Notes]]
  * Community
