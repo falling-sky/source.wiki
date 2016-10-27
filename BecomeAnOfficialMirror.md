@@ -14,4 +14,4 @@ make sure everything is good.  After that, simply drop jfesler@test-ipv6.com
 a note.  Note: It may take a few days to get posted, depending on jfesler's
 travel schedule.
 
-If you're a large ISP, or a regional operator with lots of peering to other nearby service providers, and you want to transparently host "test-IPv6.com" for your customers, see [[TransparentMirrors]] .  
+If you're a large ISP, or a regional operator with lots of peering to other nearby service providers, and you want to transparently host "test-IPv6.com" for your customers, see [[TransparentMirror]] .  
