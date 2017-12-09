@@ -38,5 +38,10 @@ If you operate test-ipv6.example.com (something under your domain), there are no
 
 If you operate as "test-ipv6.com" - coordinating with me to accept user traffic for users near your location - I'll be reaching out to ask for a VM that I can manage directly. With my managing the host, I can tackle the HTTPS problem, and the HTTP/2 problem. I'll of course have it configured with your domain, unless you prefer not to.   If my access to the VM is not reasonable or acceptable, I'll understand - but will need to stop sending "test-ipv6.com" to your mirror as I start the transition to HTTPS.
 
+*Timeline*
+
+As this project is not employer sponsored, work on it happens only when I have both free time and free energy.  Nearly all work related to this is not shareable.  This may be done in weeks; it may be months. 
+
+
 -Jason 
 Dec 9, 2017
