@@ -1,3 +1,5 @@
+**(Edit: This is on hold as I evaluate adding SSL, HTTP/2)**
+
 I am looking for volunteers to take "test-ipv6.com" traffic on my behalf; in particular for users from their country (and, perhaps, neighboring countries).  Or, if you're a large ISP, at least sending users from your ASN to your mirror.  I ask, because the test-ipv6.com test is entirely based on how quick a user can fetch specific urls; and the locations of some of the users make the test less reliable.  I'd like your users and your neighbors to have the most reliable information possible.
 
 To do this, you set up your mirror as usual; only some extra `ServerAlias` lines to your Apache configuration, and then coordinate with me on what traffic you're willing to serve.  I use the IP-to-geo-location data from MaxMind to identity DNS servers, and send clients to the best matching mirror possible.
