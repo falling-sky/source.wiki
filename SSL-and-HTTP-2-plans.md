@@ -20,7 +20,9 @@ The plan I have is thus:
 
 To do the above, I realistically need to "own" the VM in question.  This means potentially giving up mirrors in a few strategic places.
 
-*For those of you running mirrors under your own domain*, such as test-ipv6.example.com.. please do not deploy HTTPS for your mirrors until after I send a general announcement.  The javascript client right now will not work correctly with it, and needs to be fixed.
+**Making the LetsEncrypt process work for test-ipv6.example.com:**
+
+For those of you running mirrors under your own domain, such as test-ipv6.example.com.. please do not deploy HTTPS for your mirrors until after I send a general announcement.  The javascript client right now will not work correctly with it, and needs to be fixed.  
 
 **HTTP/2 support**
 
