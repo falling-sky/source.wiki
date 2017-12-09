@@ -71,23 +71,25 @@ Countries I'm *especially* interested in:
 
  * CN (this one is tough! but would be quite valuable to residents inside China)
  * KR (Currently served via US)
- * DE (Heavy enough traffic, would like to split load from rest of Europe)
- * RU (Currently served via Amsterdam)
 
 
 Now live:
 
  * AU - test-ipv6.com.au, test-ipv6.monash.edu (Also serving NZ)
  * BR - test-ipv6.arauc.au
+ * CA - test-ipv6.csclub.uwaterloo.ca
  * CH - test-ipv6.alpinedc.ch
  * GB - test-ipv6.noroutetohost.net
+ * KE - test-ipv6.ke.liquidtelecom.net (serving BF, BI, CF, CG,  CV, DJ, ER, ET, GA, GN, GQ, GW, KE, KM, MG, ML, MR, MU, NE, RW, SH, SL, SN, SO, ST, SZ, TD, TZ, UG, YT)
  * HK - test-ipv6.hkg.vr.org  (Serving many parts of Asia)
  * HR - test-ipv6.carnet.hr
  * JP - test-ipv6.jp
  * NL - test-ipv6.ams.vr.org  (Serving many parts of Europe, Africa)
  * RO - test-ipv6.roedu.net
+ * LT - test-ipv6.cgates.lt (serving LT, RU)
  * SG - test-ipv6.sin.vr.org  (Serving many parts of Asia)
  * US - test-ipv6.comcast.net (limited to Comcast for Comcast customers)
+ * ZW - test-ipv6.zw.liquidtelecom.net (serving ZA, ZW, BW, ZM, LS, MW, NA, MZ)
 
 ### User Traffic
 
