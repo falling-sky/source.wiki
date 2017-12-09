@@ -8,6 +8,8 @@ A few parts of this are server-side; including both PHP helper scripts, and a cu
 
 **As of Feb 21 2015, this project now requires Linux.**  The mtu1280d daemon for testing PMTUD testing coordinates with linux ip6tables.  There is no alternative at this time for other operating systems.  Ubuntu up to 14 works.  Centos up to 7 works.  Later versions of both fail.  Tracking issue: https://github.com/falling-sky/mtu1280d/issues/4
 
+**As of Dec 9, 2017, I have plans on adding SSL.**.  This will have impact to [[TransparentMirrors]].  Please see [[SSL-and-HTTP-2-plans]].
+
 This site is open source.  We encourage public mirrors; installation instructions are the the bulk of this wiki.  We also encourage you to fork and adapt this for your own business needs. While we would encourage you to feed back code (or even just ideas/lessons learned), there is no legal obligation to do so.  
 
 About the name: IPv6 has been around for the last decade; however, industry
