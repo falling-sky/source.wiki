@@ -32,5 +32,11 @@ I will continue to publish the html/javascript, which is principally in maintena
 
 Note that once I offer SSL, the mirrors list and "other sites" list will be different for HTTP users vs HTTPS users.  This is because HTTPS users won't be able to fetch HTTP-only urls on the page.  So, I will at some point start asking people to opt into making SSL available, either for their mirrors, or at least for a set of test URLs.
 
+*What does this mean for mirrors?*
+
+If you operate test-ipv6.example.com (something under your domain), there are no expected actions neccesaryh.
+
+If you operate as "test-ipv6.com" - coordinating with me to accept user traffic for users near your location - I'll be reaching out to ask for a VM that I can manage directly. With my managing the host, I can tackle the HTTPS problem, and the HTTP/2 problem. I'll of course have it configured with your domain, unless you prefer not to.   If my access to the VM is not reasonable or acceptable, I'll understand - but will need to stop sending "test-ipv6.com" to your mirror as I start the transition to HTTPS.
+
 -Jason 
 Dec 9, 2017
