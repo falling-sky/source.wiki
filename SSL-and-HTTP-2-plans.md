@@ -1,0 +1,36 @@
+Thanks to the help of a *lot* of people and organizations, we have test-ipv6.com mirrors around the globe.  This is awesome for reliability in the eyes of customers and citizens; but brings new challenges as the Internet continues to evolve.
+
+Part of the evolution in progress now is the move to TLS (or HTTPS) for everything.  We have organizations such as LetsEncrypt.org making SSL certificates free and easy to deploy.  And we're starting to see browsers warn more aggressively about non-HTTPS connections (example: https://www.chromium.org/Home/chromium-security/marking-http-as-non-secure).
+
+I've actually had repeated queries about supporting HTTPS, especially in the last couple of years.  I've spent a fair bit of time trying to figure out the logistics, around things that are particular to how test-ipv6.com mirrors are distributed around the world, and actually operated by organizations other than myself.
+
+An average web site, hosted in a single place, or at least on an ISP with shared storage, can easily automate LetsEncrypt's process, and set up free certificates.    Regardless of which single node responds to the LetsEncrypt proof of identity challenge, all the nodes are able to retrieve the randomly generated challenge code.
+
+By comparison, test-ipv6.com is distributed - any node in the world might get the LetsEncrypt request; not the server that actually generated the certificate request.   This makes it hard for any volunteer to get certificates for both their own domain (test-ipv6.example.com) plus mine (test-ipv6.com) - which is required for a working certificate.
+
+**Making the LetsEncrypt process work for test-ipv6.com:**
+
+The plan I have is thus:
+
+  - Mirrors pretending to be "test-ipv6.com" will be restricted to those I can administer.
+  - Mirrors will redirect the LetsEncrypt ACME challenge path, back to my server.
+  - I will generate requests for my domains; as well as for test-ipv6.example.com.
+  - I will periodically update certificates, and push the certificates+keys to each appropriate server
+  - I will configure Apache HTTPD for each certificate; and restart Apache.
+
+To do the above, I realistically need to "own" the VM in question.  This means potentially giving up mirrors in a few strategic places.
+
+**HTTP/2 support**
+
+To Apache HTTPD's credit, it has been the standard web server of choice for 20+ years.  However, it was designed at a time when forking daemons was the state of the art for serving.
+
+I am to build a golang-based server, which supports HTTP/1 and HTTP/2 out of the box.  HTTP/2 requires TLS, hence this being related work.  It may even be possible to put in QUIC support, although that is not an explicit goal for me.  
+
+The main downsides to building a binary: At this time, I can not open source it; nor publish it, relating to terms of an employment contract.  This means I can only push this binary to hosts I control.  It is possible that there is a future where my binary can be distributed; and if that happens, it will simplify deployment significantly (handling dns, iptables, and http all at once).  It will also provide a way to use just a single IPv6 address instead of two; and to simply the DNS hacks we have.
+
+I will continue to publish the html/javascript, which is principally in maintenance mode right now.  That will continue to support the existing Apache HTTP + Bind9 deployment model.   I'll put in the bug fixes necessary to support those people running test-ipv6.example.com style mirrors, such that they can opt into getting SSL certificates.  
+
+Note that once I offer SSL, the mirrors list and "other sites" list will be different for HTTP users vs HTTPS users.  This is because HTTPS users won't be able to fetch HTTP-only urls on the page.  So, I will at some point start asking people to opt into making SSL available, either for their mirrors, or at least for a set of test URLs.
+
+-Jason 
+Dec 9, 2017
