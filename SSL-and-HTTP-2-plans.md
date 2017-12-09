@@ -24,7 +24,7 @@ To do the above, I realistically need to "own" the VM in question.  This means p
 
 For those of you running mirrors under your own domain, such as test-ipv6.example.com.. please do not deploy HTTPS for your mirrors until after I send a general announcement.  The javascript client right now will not work correctly with it, and needs to be fixed.  
 
-**HTTP/2 support**
+**HTTP/2 support on test-ipv6.com**
 
 To Apache HTTPD's credit, it has been the standard web server of choice for 20+ years.  However, it was designed at a time when forking daemons was the state of the art for serving.
 
@@ -35,6 +35,10 @@ The main downsides to building a binary: At this time, I can not open source it;
 I will continue to publish the html/javascript, which is principally in maintenance mode right now.  That will continue to support the existing Apache HTTP + Bind9 deployment model.   I'll put in the bug fixes necessary to support those people running test-ipv6.example.com style mirrors, such that they can opt into getting SSL certificates.  
 
 Note that once I offer SSL, the mirrors list and "other sites" list will be different for HTTP users vs HTTPS users.  This is because HTTPS users won't be able to fetch HTTP-only urls on the page.  So, I will at some point start asking people to opt into making SSL available, either for their mirrors, or at least for a set of test URLs.
+
+**HTTP/2 support for test-ipv6.example.com**
+
+At this time, I won't be able to publish the server.  Unless/until Apache offers HTTP/2 support, this is a no-go.  It may be possible for someone who knows nginx to come up with a suitable configuration. If so, please check in with me, and I'll generate whatever configuration makes sense (keeping it up to date with languages).    This template, and perhaps a wiki page upon this project site, would be fantastic if someone wants to contribute.
 
 **What does this mean for mirrors?**
 
