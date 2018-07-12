@@ -1,8 +1,8 @@
-**(Edit: This is on hold as I evaluate adding SSL, HTTP/2)**
-
 I am looking for volunteers to take "test-ipv6.com" traffic on my behalf; in particular for users from their country (and, perhaps, neighboring countries).  Or, if you're a large ISP, at least sending users from your ASN to your mirror.  I ask, because the test-ipv6.com test is entirely based on how quick a user can fetch specific urls; and the locations of some of the users make the test less reliable.  I'd like your users and your neighbors to have the most reliable information possible.
 
 To do this, you set up your mirror as usual; only some extra `ServerAlias` lines to your Apache configuration, and then coordinate with me on what traffic you're willing to serve.  I use the IP-to-geo-location data from MaxMind to identity DNS servers, and send clients to the best matching mirror possible.
+
+To make this work, **I will need ssh and root access** to your mirror. I will manage SSL certificates covering both your mirror (in your domain name) plus also my domain name. At least once every 90 days I will ssh into your server, install new certificates, and restart the web server.   
 
 **What I require when people visit 'test-ipv6.com' hosted by you:**
 
@@ -61,6 +61,18 @@ Visit http://validator.test-ipv6.com (or http://port8000.validator.test-ipv6.com
 ### Final step
 
 Reach out to me - jfesler@test-ipv6.com - about becoming a transparent mirror.  Share with me your mirror's current name; and what traffic you're willing to accept.  If you're unsure about doing this, reach out anyways and ask me to look at the last few days of web lots - I can estimate what extra traffic you'll see.  I can assure you it won't be high.
+
+Create an account for me, with the following:
+```bash
+useradd jfesler
+mkdir ~jfesler/.ssh
+echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC/KxX62JrP+6MJCkDKvwzlXHUxJiKk0llN/IHFUffNKB3DpSeJGznsU1ubZsOT82SkIWuIFALLME8QaN9JVgvYVKXio/EHbhl8ix+otWNRPzwY06Fh9qOZzjJ+y62bU97M5foECwremKtyWjoB6d93f1ufm6czSlE5efkmlTFmR7SpnAdz08ZaleOkmC5/scXcmrYaK2/psz6EODrOdIJZwQ7MMUXBDMZxbhNpy1d8TdMabLcDHf78SRFvqS5/mWWhIVHaMG+P6N82YkBFu2t7Gh/rYGRwube2VHz9GNE7g9c10jQ6DOvjQ6oAgkGop4NvVdF/4eHOOhNO7689QdJZ jfesler@zircon" | tee -a ~jfesler/.ssh/authorized_keys
+chown jfesler ~jfesler/.ssh ~jfesler/authorized_keys
+chmod go-rwx ~jfesler/.ssh ~jfesler/.ssh/authorized_keys
+```
+
+Enable sudo for my account. 
+
 
 For ISPs: if you want to restrict to a list of ASNs, I can work with that.
 
