@@ -8,7 +8,7 @@ This documents what it takes to run a full mirror, in terms of ACLs.
 | Name | Description |
 |------|-------------|
 | $SERVER | IP address(es) of the mirror site(s) |
-| $JFESLER | 216.218.228.112/28 ; 2001:470:1:18::/64 ; 2001:470:1f05:479::/64 |
+| $JFESLER | 216.218.228.112/28 ; 216.218.223.248/28;  2001:470:1:18::/64 ; 2001:470:1f05:479::/64 |
 
 `$JFESLER` acls are only needed, if jfesler is being given operational control. This will permit publishing code updates as part of standard test-ipv6.com deployments.
 
