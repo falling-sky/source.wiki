@@ -113,7 +113,7 @@ someone who does - do not just blindly use the example directly as-is.
 
 # Zone File Generator
 
-*We have a zone file generator* at http://falling-sky.github.io/fsky-dns/ .  This can generate the zone data for you to copy/paste.  
+*We have a zone file generator* at http://falling-sky.github.io/fsky-dns-form/ .  This can generate the zone data for you to copy/paste.  
 
 
 
