@@ -8,7 +8,7 @@ A few parts of this are server-side; including both PHP helper scripts, and a cu
 
 **As of Feb 21 2015, this project now requires Linux.**  The mtu1280d daemon for testing PMTUD testing coordinates with linux ip6tables.  There is no alternative at this time for other operating systems, as they lack the ability to allow user applications to filter incoming packets.
 
-**As of Dec 9, 2017, I have plans on adding SSL.**.  This will have impact to those operating a [[TransparentMirror]].  Please see [[SSL-and-HTTP-2-plans]].
+**As of Dec 9, 2017, SSL is required.**
 
 This site is open source.  We encourage public mirrors; installation instructions are the the bulk of this wiki.  We also encourage you to fork and adapt this for your own business needs. While we would encourage you to feed back code (or even just ideas/lessons learned), there is no legal obligation to do so.  
 
