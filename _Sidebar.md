@@ -18,7 +18,6 @@
    * [[MailingList]]
    * [[LocalizationPlan]]
  * New Mirrors
-   * [[MirrorOpportunities]]
    * [[MirrorOSRequirements]]
    * [[MirrorDNSRequirements]]
    * [[MirrorACLRequirements]]
