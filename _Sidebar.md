@@ -10,7 +10,6 @@
    * [[InstallPMTUD]]
    * [[Validation]]
    * [[BecomeAnOfficialMirror]] (Recommended)
-   * [[TransparentMirror]] (Appreciated!)
  * [[SSL-and-HTTP-2-plans]]
  * Developers
    * [[Developer-Notes]]
