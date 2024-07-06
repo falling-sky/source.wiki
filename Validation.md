@@ -7,3 +7,5 @@ convenient; such as http://validator.test-ipv6.com/#server=test-ipv6.com .
 
 Note: We cache files and DNS for up to 5 minutes max.  Changes made may take
 up to that amount of time to be recognized.
+
+Once your site is validating correctly, see [[MirrorMonitoring]].
