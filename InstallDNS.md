@@ -11,7 +11,6 @@
 	- [Identify where you will run a new DNS server at](#identify-where-you-will-run-a-new-dns-server-at)
 - [Setting up DNS for falling-sky](#setting-up-dns-for-falling-sky)
 	- [Main zone](#main-zone)
-		- [The buggydns1 check](#the-buggydns1-check)
 	- [IPv6-only zone file](#ipv6-only-zone-file)
 	- [IPv6-only NS record](#ipv6-only-ns-record)
 - [Validation](#validation)
