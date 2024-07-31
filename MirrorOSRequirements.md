@@ -14,8 +14,8 @@ In this model, jfesler has no access.
 In this case:
  * You provision your own gear
  * Handle security updates (stay on top of OS needs)
- * [[Installation]]
- * [[Stay Current]]
+ * [[Install]]
+ * [[[Stay Current](https://github.com/falling-sky/source/wiki/InstallContent)]]
    * Subscribe to the v6code@test-ipv6.com list
    * Ask jfesler@test-ipv6.com to get on the official mirrors list
  * No outside access is needed.
