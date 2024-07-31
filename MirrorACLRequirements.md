@@ -6,7 +6,7 @@ This documents what it takes to run a full mirror, in terms of inbound ACLs.
 
 
 | Port | Protocol | Purpose |
-|---|---|
+|---|---|---|
 |  80  | TCP  | Web server |
 |  443  | TCP  | Web server |
 |  53  | UDP| DNS, for serving mirror specific zones |
