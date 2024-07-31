@@ -26,26 +26,4 @@ You may want to see:
 
 # Fully managed by jfesler
 
-Your responsibilities:
- * Provision HW or VM, dedicated for this purpose
- * Negotiate with jfesler for OS
- * Provide root-level access (sudo is OK)
- * [[MirrorDNSRequirements]] Initial DNS entries on your existing DNS servers 
- * [[MirrorACLRequirements]] Open up access control lists 
-
-jfesler's responsibilities
-
- * Handle security updates (stay on top of OS needs)
- * apache setup, with mod_ip, and web server configuration
- * other applications as needed (rsync)
- * update apache as needed
- * Automate pushing updates to your server (HTML, JavaScript, CSS, etc)
-
-
-
-# Common notes
-
-
-[[MirrorDNSRequirements]]
-[[MirrorACLRequirements]]
-
+I am no longer doing this.
