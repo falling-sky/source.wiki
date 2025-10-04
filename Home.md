@@ -1,3 +1,6 @@
+# Notice: test-IPv6.com is being retired December 2025. 
+See https://retire.test-ipv6.com
+
 ### Welcome to the wiki for the Falling-Sky project.
 
 [[test-IPv6.com|http://test-ipv6.com/]] is an open-sourced web site dedicated to helping end users identify whether or not their IPv6 is working; and whether specific detectable errors are found.  This is meant to be useful both to end users (with reasonably friendly terminology and explanations); as well as useful to help desks (particularly, the "Help Desk" tab is meant for concise reading over a phone for tech support).
