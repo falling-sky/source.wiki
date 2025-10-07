@@ -1,9 +1,7 @@
-# Notice: test-IPv6.com is being retired December 2025. 
-See https://retire.test-ipv6.com
+# Notice: test-IPv6.com is currently going through a change in management.  
+
+New mirrors are on hold for now.  
+ &nbsp;&nbsp;&nbsp;  -jason
 
 
-As such: we are no longer signing up new mirrors.
-
-Thank you to all those who have contributed to test-IPv6 over the last 15 years.
-
--jason
+New instructions will be posted here when available.
