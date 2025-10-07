@@ -1,5 +1,8 @@
-# Notice: test-IPv6.com is being retired December 2025. 
-See https://retire.test-ipv6.com
+# Notice: test-IPv6.com is currently going through a change in management.  
+
+New mirrors are on hold for now.  
+ &nbsp;&nbsp;&nbsp;  -Jason
+
 
 ### Welcome to the wiki for the Falling-Sky project.
 
